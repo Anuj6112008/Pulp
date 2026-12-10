@@ -1,11 +1,11 @@
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'dart:ui';
-import 'package:Bloomee/services/shortcut_indicator_service.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/services/shortcut_indicator_service.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
-import 'package:Bloomee/services/player/player_engine.dart';
+import 'package:Pulp/services/player/player_engine.dart';
 
 class ShortcutIndicatorOverlay extends StatelessWidget {
   final Widget child;

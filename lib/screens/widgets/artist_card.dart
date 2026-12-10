@@ -1,8 +1,8 @@
 ﻿// ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/screens/screen/common_views/artist_view.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/utils/load_image.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/screens/screen/common_views/artist_view.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/utils/load_image.dart';
 import 'package:flutter/material.dart';
 import 'package:icons_plus/icons_plus.dart';
 

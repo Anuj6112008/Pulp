@@ -18,12 +18,13 @@ class AppTheme {
       TextStyle(fontFamily: "FontAwesome-Solids");
 
   // ── Colors ──────────────────────────────────────────────────────────────────
-  static const themeColor = Color(0xFF0A040C);
-  static const primaryColor1 = Color(0xFFDAEAF7);
-  static const primaryColor2 = Color.fromARGB(255, 242, 231, 240);
-  static const accentColor1 = Color(0xFF0EA5E0);
-  static const accentColor1light = Color(0xFF18C9ED);
-  static const accentColor2 = Color(0xFFFE385E);
+  // Pulp palette: deep purple-black base with juicy orange accents.
+  static const themeColor = Color(0xFF0D0812);
+  static const primaryColor1 = Color(0xFFF4EAFF);
+  static const primaryColor2 = Color.fromARGB(255, 238, 227, 248);
+  static const accentColor1 = Color(0xFF9B5CFF);
+  static const accentColor1light = Color(0xFFC08BFF);
+  static const accentColor2 = Color(0xFFFF7A1A);
   static const successColor = Color(0xFF5EFF43);
 
   // ── Theme Data ───────────────────────────────────────────────────────────────
@@ -32,7 +33,7 @@ class AppTheme {
       primary: accentColor2,
       secondary: accentColor1,
       surface: themeColor,
-      surfaceContainerHighest: Color(0xFF1A111B),
+      surfaceContainerHighest: Color(0xFF191022),
       onPrimary: primaryColor1,
       onSecondary: primaryColor1,
       onSurface: primaryColor1,
@@ -99,7 +100,7 @@ class AppTheme {
         backgroundColor: WidgetStatePropertyAll(themeColor),
       ),
       popupMenuTheme: const PopupMenuThemeData(
-        color: Color.fromARGB(255, 23, 18, 25),
+        color: Color.fromARGB(255, 24, 16, 32),
         textStyle: TextStyle(color: primaryColor1),
       ),
       dropdownMenuTheme: const DropdownMenuThemeData(

@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:Bloomee/services/db/dao/plugin_storage_dao.dart';
-import 'package:Bloomee/services/plugin/plugin_event_bus.dart';
-import 'package:Bloomee/src/rust/api/plugin/events.dart';
-import 'package:Bloomee/src/rust/api/plugin/plugin.dart';
-import 'package:Bloomee/src/rust/api/bridge.dart' as bridge;
+import 'package:Pulp/services/db/dao/plugin_storage_dao.dart';
+import 'package:Pulp/services/plugin/plugin_event_bus.dart';
+import 'package:Pulp/src/rust/api/plugin/events.dart';
+import 'package:Pulp/src/rust/api/plugin/plugin.dart';
+import 'package:Pulp/src/rust/api/bridge.dart' as bridge;
 
 /// Handles plugin storage persistence.
 ///

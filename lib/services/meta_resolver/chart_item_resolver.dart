@@ -1,10 +1,10 @@
 import 'dart:developer';
 import 'dart:math' as math;
 
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/services/meta_resolver/cross_plugin_resolver.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/services/meta_resolver/cross_plugin_resolver.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
 
 class ChartResolveResult {
   final Track resolvedTrack;

@@ -1,33 +1,33 @@
 import 'dart:async';
 
-import 'package:Bloomee/blocs/downloader/cubit/downloader_cubit.dart';
-import 'package:Bloomee/blocs/library/cubit/library_items_cubit.dart';
-import 'package:Bloomee/blocs/player_overlay/player_overlay_cubit.dart';
-import 'package:Bloomee/core/adapters/track_adapter.dart';
-import 'package:Bloomee/screens/screen/home_views/timer_view.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/player_setting.dart';
-import 'package:Bloomee/screens/widgets/player_progress_bar.dart';
-import 'package:Bloomee/screens/widgets/desktop_player_layout.dart';
-import 'package:Bloomee/screens/widgets/artwork_ambient_background.dart';
-import 'package:Bloomee/screens/widgets/more_bottom_sheet.dart';
-import 'package:Bloomee/screens/widgets/up_next_panel.dart';
-import 'package:Bloomee/screens/widgets/volume_slider.dart';
-import 'package:Bloomee/screens/widgets/media_metadata_links.dart';
-import 'package:Bloomee/screens/screen/player_views/segments_sheet.dart';
-import 'package:Bloomee/services/bloomee_player.dart';
+import 'package:Pulp/blocs/downloader/cubit/downloader_cubit.dart';
+import 'package:Pulp/blocs/library/cubit/library_items_cubit.dart';
+import 'package:Pulp/blocs/player_overlay/player_overlay_cubit.dart';
+import 'package:Pulp/core/adapters/track_adapter.dart';
+import 'package:Pulp/screens/screen/home_views/timer_view.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/player_setting.dart';
+import 'package:Pulp/screens/widgets/player_progress_bar.dart';
+import 'package:Pulp/screens/widgets/desktop_player_layout.dart';
+import 'package:Pulp/screens/widgets/artwork_ambient_background.dart';
+import 'package:Pulp/screens/widgets/more_bottom_sheet.dart';
+import 'package:Pulp/screens/widgets/up_next_panel.dart';
+import 'package:Pulp/screens/widgets/volume_slider.dart';
+import 'package:Pulp/screens/widgets/media_metadata_links.dart';
+import 'package:Pulp/screens/screen/player_views/segments_sheet.dart';
+import 'package:Pulp/services/pulp_player.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
-import 'package:Bloomee/services/player/player_engine.dart';
-import 'package:Bloomee/screens/widgets/like_widget.dart';
-import 'package:Bloomee/screens/widgets/play_pause_widget.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/utils/load_image.dart';
+import 'package:Pulp/services/player/player_engine.dart';
+import 'package:Pulp/screens/widgets/like_widget.dart';
+import 'package:Pulp/screens/widgets/play_pause_widget.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/utils/load_image.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../blocs/media_player/bloomee_player_cubit.dart';
+import '../../blocs/media_player/pulp_player_cubit.dart';
 import '../../blocs/mini_player/mini_player_cubit.dart';
 import 'player_views/fullscreen_lyrics_view.dart';
 
@@ -65,8 +65,8 @@ class _AudioPlayerViewState extends State<AudioPlayerView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final bloomeePlayerCubit = context.read<BloomeePlayerCubit>();
-    final musicPlayer = bloomeePlayerCubit.bloomeePlayer;
+    final pulpPlayerCubit = context.read<PulpPlayerCubit>();
+    final musicPlayer = pulpPlayerCubit.pulpPlayer;
     final isMobile = MediaQuery.sizeOf(context).width <= 800;
 
     return Stack(
@@ -255,7 +255,7 @@ class _AudioPlayerViewState extends State<AudioPlayerView> {
 }
 
 class _PlayerUI extends StatelessWidget {
-  final BloomeeMusicPlayer musicPlayer;
+  final PulpMusicPlayer musicPlayer;
 
   const _PlayerUI({
     required this.musicPlayer,
@@ -297,14 +297,14 @@ class CoverImageVolSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bloomeePlayerCubit = context.read<BloomeePlayerCubit>();
+    final pulpPlayerCubit = context.read<PulpPlayerCubit>();
 
     return VolumeDragController(
       child: StreamBuilder<MediaItem?>(
-        stream: bloomeePlayerCubit.bloomeePlayer.mediaItem,
+        stream: pulpPlayerCubit.pulpPlayer.mediaItem,
         builder: (context, snapshot) {
           final currentTrack =
-              bloomeePlayerCubit.bloomeePlayer.currentTrackInfo;
+              pulpPlayerCubit.pulpPlayer.currentTrackInfo;
           final highResUrl =
               currentTrack.thumbnail.urlHigh ?? currentTrack.thumbnail.url;
           final lowResUrl =
@@ -332,7 +332,7 @@ class CoverImageVolSlider extends StatelessWidget {
 }
 
 class PlayerCtrlWidgets extends StatelessWidget {
-  final BloomeeMusicPlayer musicPlayer;
+  final PulpMusicPlayer musicPlayer;
   const PlayerCtrlWidgets({super.key, required this.musicPlayer});
 
   @override
@@ -358,7 +358,7 @@ class _SongInfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     return Row(
       children: [
         Expanded(
@@ -423,7 +423,7 @@ class _DownloadButtonState extends State<_DownloadButton> {
   @override
   void initState() {
     super.initState();
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     _lastTrackId = player.mediaItem.valueOrNull?.id;
     _mediaSub = player.mediaItem.listen((mi) {
       if (mi?.id != _lastTrackId) {
@@ -494,7 +494,7 @@ class _LikeButtonState extends State<_LikeButton> {
   @override
   void initState() {
     super.initState();
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     _lastTrackId = player.mediaItem.valueOrNull?.id;
     _mediaSub = player.mediaItem.listen((mi) {
       if (mi?.id != _lastTrackId) {
@@ -532,7 +532,7 @@ class _LikeButtonState extends State<_LikeButton> {
 
   @override
   Widget build(BuildContext context) {
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     final l10n = AppLocalizations.of(context)!;
 
     return StreamBuilder<bool>(
@@ -567,7 +567,7 @@ class _LikeButtonState extends State<_LikeButton> {
 }
 
 class _PlayerControlsRow extends StatelessWidget {
-  final BloomeeMusicPlayer musicPlayer;
+  final PulpMusicPlayer musicPlayer;
   const _PlayerControlsRow({required this.musicPlayer});
 
   Widget _buildControlColumn({required Widget top, required Widget bottom}) {
@@ -643,7 +643,7 @@ class _LoopControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<LoopMode>(
-      stream: context.read<BloomeePlayerCubit>().bloomeePlayer.loopMode,
+      stream: context.read<PulpPlayerCubit>().pulpPlayer.loopMode,
       builder: (context, snapshot) {
         final loopMode = snapshot.data ?? LoopMode.off;
         final l10n = AppLocalizations.of(context)!;
@@ -665,7 +665,7 @@ class _LoopControl extends StatelessWidget {
             size: 24,
           ),
           onSelected: (value) {
-            final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+            final player = context.read<PulpPlayerCubit>().pulpPlayer;
             if (value == 0) player.setLoopMode(LoopMode.off);
             if (value == 1) player.setLoopMode(LoopMode.one);
             if (value == 2) player.setLoopMode(LoopMode.all);
@@ -681,7 +681,7 @@ class _ShuffleControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     return StreamBuilder<bool>(
       stream: player.shuffleMode,
       builder: (context, snapshot) {
@@ -706,7 +706,7 @@ class _ExternalLinkControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     return IconButton(
       icon: const Icon(MingCute.external_link_line,
           color: Default_Theme.primaryColor1, size: 24),
@@ -728,7 +728,7 @@ class _PlayPauseButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final musicPlayer = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final musicPlayer = context.read<PulpPlayerCubit>().pulpPlayer;
     return BlocBuilder<MiniPlayerCubit, MiniPlayerState>(
       builder: (context, state) {
         Widget child;

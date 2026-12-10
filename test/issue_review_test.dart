@@ -2,43 +2,43 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:convert';
 
-import 'package:Bloomee/core/models/lyrics_models.dart';
-import 'package:Bloomee/services/download/download_storage.dart';
-import 'package:Bloomee/services/db/dao/download_dao.dart';
+import 'package:Pulp/core/models/lyrics_models.dart';
+import 'package:Pulp/services/download/download_storage.dart';
+import 'package:Pulp/services/db/dao/download_dao.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:Bloomee/services/plugin_bootstrap_service.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/plugins/services/plugin_repository_service.dart';
-import 'package:Bloomee/plugins/models/plugin_repository.dart';
-import 'package:Bloomee/src/rust/api/plugin/plugin_info.dart';
-import 'package:Bloomee/src/rust/api/plugin/manifest.dart';
-import 'package:Bloomee/src/rust/api/plugin/types.dart';
+import 'package:Pulp/services/plugin_bootstrap_service.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/plugins/services/plugin_repository_service.dart';
+import 'package:Pulp/plugins/models/plugin_repository.dart';
+import 'package:Pulp/src/rust/api/plugin/plugin_info.dart';
+import 'package:Pulp/src/rust/api/plugin/manifest.dart';
+import 'package:Pulp/src/rust/api/plugin/types.dart';
 import 'package:isar_community/isar.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:Bloomee/blocs/lyrics/lyrics_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/services/bloomee_player.dart';
-import 'package:Bloomee/services/db/dao/lyrics_dao.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart'
+import 'package:Pulp/blocs/lyrics/lyrics_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/services/pulp_player.dart';
+import 'package:Pulp/services/db/dao/lyrics_dao.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart'
     show Track, Artwork, ImageLayout;
 import 'package:audio_service/audio_service.dart';
 import 'package:rxdart/rxdart.dart';
 
-class _Player implements BloomeeMusicPlayer {
+class _Player implements PulpMusicPlayer {
   @override
   final mediaItem = BehaviorSubject<MediaItem?>.seeded(null);
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-class _PlayerCubit implements BloomeePlayerCubit {
+class _PlayerCubit implements PulpPlayerCubit {
   @override
-  final BloomeeMusicPlayer bloomeePlayer;
-  _PlayerCubit(this.bloomeePlayer);
+  final PulpMusicPlayer pulpPlayer;
+  _PlayerCubit(this.pulpPlayer);
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -224,7 +224,7 @@ void main() {
   });
 
   test('filesystem downloads still resolve and delete normally', () async {
-    final dir = await Directory.systemTemp.createTemp('bloomee_storage_test_');
+    final dir = await Directory.systemTemp.createTemp('pulp_storage_test_');
     addTearDown(() => dir.delete(recursive: true));
     final file =
         await File(p.join(dir.path, 'song.mp3')).writeAsString('audio');

@@ -1,20 +1,20 @@
 import 'dart:async';
 import 'dart:developer';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/constants/sentinel_values.dart';
-import 'package:Bloomee/services/scrobble/lastfm_api.dart';
-import 'package:Bloomee/services/scrobble/playback_session_tracker.dart';
-import 'package:Bloomee/services/scrobble/scrobble_provider.dart';
-import 'package:Bloomee/services/scrobble/scrobble_queue.dart';
-import 'package:Bloomee/services/scrobble/scrobble_status.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/constants/sentinel_values.dart';
+import 'package:Pulp/services/scrobble/lastfm_api.dart';
+import 'package:Pulp/services/scrobble/playback_session_tracker.dart';
+import 'package:Pulp/services/scrobble/scrobble_provider.dart';
+import 'package:Pulp/services/scrobble/scrobble_queue.dart';
+import 'package:Pulp/services/scrobble/scrobble_status.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:Bloomee/core/constants/cache_keys.dart';
-import 'package:Bloomee/services/db/dao/cache_dao.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/meta_resolver/chart_item_resolver.dart';
-import 'package:Bloomee/services/meta_resolver/cross_plugin_resolver.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
+import 'package:Pulp/core/constants/cache_keys.dart';
+import 'package:Pulp/services/db/dao/cache_dao.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/meta_resolver/chart_item_resolver.dart';
+import 'package:Pulp/services/meta_resolver/cross_plugin_resolver.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -23,7 +23,7 @@ part 'lastdotfm_state.dart';
 
 class LastdotfmCubit extends Cubit<LastdotfmState> {
   LastFmAPI lastFmAPI = LastFmAPI();
-  BloomeePlayerCubit playerCubit;
+  PulpPlayerCubit playerCubit;
   final CacheDAO _cacheDao;
   final SettingsDAO _settingsDao;
   final PluginService _pluginService;
@@ -65,7 +65,7 @@ class LastdotfmCubit extends Cubit<LastdotfmState> {
 
   /// Event driven: sample the player only when something relevant changes.
   void _wirePlayerEvents() {
-    final player = playerCubit.bloomeePlayer;
+    final player = playerCubit.pulpPlayer;
     final engine = player.engine;
     void sample() {
       final t = player.currentMedia;

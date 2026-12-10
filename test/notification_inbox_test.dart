@@ -1,15 +1,15 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:Bloomee/blocs/notification/notification_cubit.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/screen/home_views/notification_view.dart';
-import 'package:Bloomee/screens/widgets/feed_card.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/feed/feed_item.dart';
-import 'package:Bloomee/services/feed/feed_rules.dart';
-import 'package:Bloomee/services/feed/feed_service.dart';
+import 'package:Pulp/blocs/notification/notification_cubit.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/screen/home_views/notification_view.dart';
+import 'package:Pulp/screens/widgets/feed_card.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/feed/feed_item.dart';
+import 'package:Pulp/services/feed/feed_rules.dart';
+import 'package:Pulp/services/feed/feed_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,7 +41,7 @@ const _feed = {
       'id': 'store',
       'kind': 'app',
       'home': true,
-      'title': {'en': 'Bloomee is on the Store', 'de': 'Bloomee im Store'},
+      'title': {'en': 'Pulp is on the Store', 'de': 'Pulp im Store'},
       'body': 'Automatic updates.',
       'action': {'label': 'Get it', 'url': 'https://example.com/store'},
     },
@@ -129,8 +129,8 @@ void main() {
     await tester.pumpWidget(app(c, const NotificationView()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Bloomee 3.2.0+90 is available'), findsOneWidget);
-    expect(find.text('Bloomee is on the Store'), findsOneWidget);
+    expect(find.text('Pulp 3.2.0+90 is available'), findsOneWidget);
+    expect(find.text('Pulp is on the Store'), findsOneWidget);
     expect(find.text('Join the beta'), findsOneWidget);
     expect(find.text('Not live yet'), findsNothing, reason: 'draft');
     expect(find.text('Android only'), findsNothing, reason: 'other platform');
@@ -166,13 +166,13 @@ void main() {
     final c = await ready(tester);
     await tester.pumpWidget(app(c, const HomeFeedCard()));
     await tester.pumpAndSettle();
-    expect(find.text('Bloomee is on the Store'), findsOneWidget);
+    expect(find.text('Pulp is on the Store'), findsOneWidget);
 
     expect(find.text('Join the beta'), findsNothing, reason: 'one at a time');
 
     await tester.tap(find.byTooltip('Dismiss'));
     await tester.pumpAndSettle();
-    expect(find.text('Bloomee is on the Store'), findsNothing);
+    expect(find.text('Pulp is on the Store'), findsNothing);
     expect(find.text('Join the beta'), findsOneWidget, reason: 'next in line');
     expect(c.state.items.map((i) => i.id), contains('store'),
         reason: 'still in the inbox');
@@ -199,7 +199,7 @@ void main() {
       ),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Bloomee im Store'), findsOneWidget);
+    expect(find.text('Pulp im Store'), findsOneWidget);
     expect(find.text('Join the beta'), findsOneWidget, reason: 'English');
     await c.close();
   });

@@ -199,7 +199,7 @@ class GradientProgressBar extends StatefulWidget {
     required this.total,
     this.buffered = Duration.zero,
     this.onSeek,
-    this.activeGradientColors = const [Color(0xFFFF6B8B), Color(0xFFFF2E63)],
+    this.activeGradientColors = const [Color(0xFFFFB347), Color(0xFFFF7A1A)],
     this.inactiveGradientColors = const [Colors.white, Color(0xFF0EA5E0)],
     this.isPlaying = true,
     this.trackHeight = 6.0,
@@ -684,7 +684,7 @@ class ProgressBarGradients {
   ProgressBarGradients._();
 
   /// Iconic Play Pink - Hot pink gradient (for playing state)
-  static const iconicPlayPink = [Color(0xFFFF6B8B), Color(0xFFFF2E63)];
+  static const iconicPlayPink = [Color(0xFFFFB347), Color(0xFFFF7A1A)];
 
   /// Sky Blue to White - For paused state
   static const skyBlueWhite = [Colors.white, Color(0xFF0EA5E0)];

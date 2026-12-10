@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:Bloomee/services/player/player_engine.dart';
-import 'package:Bloomee/services/player/queue_manager.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/services/player/player_engine.dart';
+import 'package:Pulp/services/player/queue_manager.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Track _t(String id) => Track(

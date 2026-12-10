@@ -1,13 +1,13 @@
-import 'package:Bloomee/l10n/equalizer_labels.dart';
+import 'package:Pulp/l10n/equalizer_labels.dart';
 import 'dart:async';
 
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/custom_switch.dart';
-import 'package:Bloomee/services/player/player_engine.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/custom_switch.dart';
+import 'package:Pulp/services/player/player_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -72,14 +72,14 @@ class _EqualizerViewState extends State<EqualizerView>
   bool _isGraphInteractive = false;
 
   // FIX L-01: Reactive subscriptions so the view stays in sync with engine state
-  // changes from external code (settings restore, revive, Bloomee settings page).
+  // changes from external code (settings restore, revive, Pulp settings page).
   StreamSubscription? _eqEnabledSub;
   StreamSubscription? _eqGainsSub;
 
   @override
   void initState() {
     super.initState();
-    _engine = context.read<BloomeePlayerCubit>().bloomeePlayer.engine;
+    _engine = context.read<PulpPlayerCubit>().pulpPlayer.engine;
     _settingsCubit = context.read<SettingsCubit>();
 
     _eqSource = _settingsCubit.state.eqSource;
@@ -433,7 +433,7 @@ class _EqualizerViewState extends State<EqualizerView>
                                             .withValues(alpha: 0.95),
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600)),
-                                BloomeeSwitch(
+                                PulpSwitch(
                                   value: isEnabled,
                                   onChanged: () {
                                     _engine.setEqualizerEnabled(!isEnabled);

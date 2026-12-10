@@ -1,11 +1,11 @@
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/mini_player/mini_player_cubit.dart';
-import 'package:Bloomee/blocs/player_overlay/player_overlay_cubit.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/screen/player_screen.dart';
-import 'package:Bloomee/screens/widgets/up_next_panel.dart';
-import 'package:Bloomee/screens/widgets/artwork_ambient_background.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/mini_player/mini_player_cubit.dart';
+import 'package:Pulp/blocs/player_overlay/player_overlay_cubit.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/screen/player_screen.dart';
+import 'package:Pulp/screens/widgets/up_next_panel.dart';
+import 'package:Pulp/screens/widgets/artwork_ambient_background.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +19,7 @@ void main() {
       'prototype desktop layout uses real controls and collapsible queue',
       (tester) async {
     final player = TestMusicPlayer();
-    final cubit = BloomeePlayerCubit(player);
+    final cubit = PulpPlayerCubit(player);
     final mini = MiniPlayerCubit(playerCubit: cubit);
     final overlay = PlayerOverlayCubit();
     tester.view.devicePixelRatio = 1;

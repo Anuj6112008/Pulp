@@ -1,20 +1,20 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/lyrics/lyrics_cubit.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/core/di/service_locator.dart';
-import 'package:Bloomee/core/models/lyrics_models.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart' as plugin_models;
-import 'package:Bloomee/src/rust/api/plugin/types.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/lyrics/lyrics_cubit.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/core/di/service_locator.dart';
+import 'package:Pulp/core/models/lyrics_models.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/widgets/sign_board_widget.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart' as plugin_models;
+import 'package:Pulp/src/rust/api/plugin/types.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
@@ -285,7 +285,7 @@ class _LyricsResultCardState extends State<_LyricsResultCard> {
 
   String _targetMediaId() {
     final current =
-        context.read<BloomeePlayerCubit>().bloomeePlayer.currentTrackInfo.id;
+        context.read<PulpPlayerCubit>().pulpPlayer.currentTrackInfo.id;
     return current.isNotEmpty ? current : widget.mediaID;
   }
 
@@ -539,8 +539,8 @@ class _LyricsPreviewModalState extends State<_LyricsPreviewModal> {
 
   String _targetMediaId() {
     final current = widget.parentContext
-        .read<BloomeePlayerCubit>()
-        .bloomeePlayer
+        .read<PulpPlayerCubit>()
+        .pulpPlayer
         .currentTrackInfo
         .id;
     return current.isNotEmpty ? current : widget.mediaID;

@@ -1,16 +1,16 @@
 import 'dart:io';
 
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/services/player/stream_quality_selector.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/setting_shared_widgets.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/services/player/stream_quality_selector.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/setting_shared_widgets.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
-import 'package:Bloomee/services/download/download_storage.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
+import 'package:Pulp/services/download/download_storage.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
 
 class DownloadSettings extends StatefulWidget {
   const DownloadSettings({super.key});

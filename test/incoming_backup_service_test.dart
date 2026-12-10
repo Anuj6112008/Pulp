@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:Bloomee/services/backup/incoming_backup_service.dart';
+import 'package:Pulp/services/backup/incoming_backup_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('ls.bloomee/imports');
+  const channel = MethodChannel('com.pulp/imports');
   late List<String> pending;
   late List<String> acknowledged;
 

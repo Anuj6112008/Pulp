@@ -28,7 +28,7 @@ Localization generation writes missing translation keys as JSON to
 `untranslated-messages.json`. Missing translations use the English fallback
 and do not prevent compilation.
 
-Release signing uses `android/bloomee.jks` and `android/key.properties` locally,
+Release signing uses `android/pulp.jks` and `android/key.properties` locally,
 or the `KEY_STORE` (base64 keystore), `KEY_ALIAS`, `KEY_PASSWORD`, and
 `STORE_PASSWORD` GitHub secrets. Without a local `key.properties`, release builds
 use the debug key for build verification. The release workflow requires signing secrets.

@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:Bloomee/plugins/blocs/import/content_import_cubit.dart';
-import 'package:Bloomee/plugins/blocs/import/content_import_state.dart';
-import 'package:Bloomee/services/db/dao/playlist_dao.dart';
-import 'package:Bloomee/services/db/dao/track_dao.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
-import 'package:Bloomee/src/rust/api/plugin/plugin_info.dart';
+import 'package:Pulp/plugins/blocs/import/content_import_cubit.dart';
+import 'package:Pulp/plugins/blocs/import/content_import_state.dart';
+import 'package:Pulp/services/db/dao/playlist_dao.dart';
+import 'package:Pulp/services/db/dao/track_dao.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
+import 'package:Pulp/src/rust/api/plugin/plugin_info.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
 

@@ -1,15 +1,15 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/core/di/service_locator.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
-import 'package:Bloomee/src/rust/api/plugin/plugin_info.dart';
-import 'package:Bloomee/src/rust/api/plugin/types.dart';
-import 'package:Bloomee/utils/url_checker.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/core/di/service_locator.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/src/rust/api/plugin/plugin_info.dart';
+import 'package:Pulp/src/rust/api/plugin/types.dart';
+import 'package:Pulp/utils/url_checker.dart';
 
 enum SharedUrlResolveStatus {
   success,

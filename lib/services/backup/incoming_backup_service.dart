@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 
 /// Durable Android inbox. Acknowledgement happens only after the UI handles a file.
 class IncomingBackupService {
-  static const _channel = MethodChannel('ls.bloomee/imports');
+  static const _channel = MethodChannel('com.pulp/imports');
   final Future<void> Function(String) onFile;
   final void Function(String) onError;
   final Future<void> Function(String)? onText;

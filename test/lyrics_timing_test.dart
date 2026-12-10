@@ -1,5 +1,5 @@
-import 'package:Bloomee/core/models/lyrics_models.dart';
-import 'package:Bloomee/utils/lyrics_timing.dart';
+import 'package:Pulp/core/models/lyrics_models.dart';
+import 'package:Pulp/utils/lyrics_timing.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

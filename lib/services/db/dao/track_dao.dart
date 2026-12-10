@@ -1,9 +1,9 @@
-import 'package:Bloomee/services/db/global_db.dart';
-import 'package:Bloomee/services/db/mappers/media_item_mapper.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/services/db/global_db.dart';
+import 'package:Pulp/services/db/mappers/media_item_mapper.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 import 'package:isar_community/isar.dart';
 import 'dart:convert';
-import 'package:Bloomee/core/constants/setting_keys.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
 
 /// DAO for track persistence — accepts domain [Track] models.
 ///

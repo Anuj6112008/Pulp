@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:Bloomee/src/rust/api/discord.dart';
+import 'package:Pulp/src/rust/api/discord.dart';
 
 /// What to do with the presence while playback is paused.
 enum DiscordPausedBehavior {

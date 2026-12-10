@@ -2,18 +2,18 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:Bloomee/core/models/backup/backup_document.dart';
-import 'package:Bloomee/services/backup/backup_files.dart';
-import 'package:Bloomee/services/backup/serial_executor.dart';
-import 'package:Bloomee/services/db/dao/backup_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
+import 'package:Pulp/core/models/backup/backup_document.dart';
+import 'package:Pulp/services/backup/backup_files.dart';
+import 'package:Pulp/services/backup/serial_executor.dart';
+import 'package:Pulp/services/db/dao/backup_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
 import 'package:isar_community/isar.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:crypto/crypto.dart';
-import 'package:Bloomee/core/models/backup/recovery_copy.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
+import 'package:Pulp/core/models/backup/recovery_copy.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
 
 class BackupRepository {
   final BackupDAO dao;
@@ -50,15 +50,15 @@ class BackupRepository {
     for (final root in roots) {
       paths.addAll([
         p.join(root, 'dbv3.isar'),
-        p.join(root, 'bloomee_backup_dbv3.isar'),
-        p.join(root, 'bloomeeBackup', 'bloomee_backup_dbv3.isar')
+        p.join(root, 'pulp_backup_dbv3.isar'),
+        p.join(root, 'pulpBackup', 'pulp_backup_dbv3.isar')
       ]);
     }
     try {
       final downloads = await getDownloadsDirectory();
       if (downloads != null) {
         paths.add(p.join(
-            downloads.path, 'bloomeeBackup', 'bloomee_backup_dbv3.isar'));
+            downloads.path, 'pulpBackup', 'pulp_backup_dbv3.isar'));
       }
     } catch (_) {/* This platform may not expose a Downloads directory. */}
     final backups = Directory(snapshotDirectory);
@@ -141,7 +141,7 @@ class BackupRepository {
           }
         }
         final exports = Directory(
-            p.join((await getTemporaryDirectory()).path, 'bloomee_exports'));
+            p.join((await getTemporaryDirectory()).path, 'pulp_exports'));
         if (await exports.exists()) {
           final cutoff = DateTime.now().subtract(const Duration(days: 7));
           await for (final entry in exports.list(followLinks: false)) {
@@ -209,10 +209,10 @@ class BackupRepository {
   Future<String> export({String? playlistName}) => _operations.run(() async {
         final document = await dao.snapshot(playlistName: playlistName);
         final directory = await Directory(
-                p.join((await getTemporaryDirectory()).path, 'bloomee_exports'))
+                p.join((await getTemporaryDirectory()).path, 'pulp_exports'))
             .create(recursive: true);
         final name = playlistName == null
-            ? 'Bloomee_Backup'
+            ? 'Pulp_Backup'
             : BackupFiles.safeName(playlistName);
         final target = File(p.join(directory.path, '${name}_${_id()}.json'));
         final temporary = File('${target.path}.partial');

@@ -5,21 +5,21 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:Bloomee/services/player/player_engine.dart';
+import 'package:Pulp/services/player/player_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/foundation.dart';
 import 'package:media_kit/media_kit.dart' show MediaKit, Player;
 import 'package:path/path.dart' as p;
-import 'package:Bloomee/services/player/player_error_handler.dart';
-import 'package:Bloomee/services/player/media_resolver_service.dart';
-import 'package:Bloomee/services/db/dao/download_dao.dart';
-import 'package:Bloomee/services/db/dao/track_dao.dart';
-import 'package:Bloomee/services/db/dao/playlist_dao.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/db/global_db.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/services/player/player_error_handler.dart';
+import 'package:Pulp/services/player/media_resolver_service.dart';
+import 'package:Pulp/services/db/dao/download_dao.dart';
+import 'package:Pulp/services/db/dao/track_dao.dart';
+import 'package:Pulp/services/db/dao/playlist_dao.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/db/global_db.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 import 'package:isar_community/isar.dart';
 
 class _NoDownloads extends DownloadDAO {

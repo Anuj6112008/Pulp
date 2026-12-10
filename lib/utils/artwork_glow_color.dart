@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:Bloomee/utils/load_image.dart';
+import 'package:Pulp/utils/load_image.dart';
 import 'package:flutter/material.dart';
 
 /// A bright "light" colour taken from a cover, for rim/corner glows.

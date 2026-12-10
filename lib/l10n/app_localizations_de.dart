@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get onboardingTitle => 'Willkommen bei Bloomee';
+  String get onboardingTitle => 'Willkommen bei Pulp';
 
   @override
   String get onboardingSubtitle => 'Richten wir deine Sprache und Region ein.';
@@ -285,7 +285,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wähle deine Sprache und dein Land.';
 
   @override
-  String get settingsAbout => 'Über Bloomee';
+  String get settingsAbout => 'Über Pulp';
 
   @override
   String get settingsAboutSubtitle => 'Version, Entwickler und App-Info.';
@@ -798,7 +798,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Speichert Songtexte automatisch beim Abspielen eines Titels.';
 
   @override
-  String get storageResetApp => 'Bloomee App zurücksetzen';
+  String get storageResetApp => 'Pulp App zurücksetzen';
 
   @override
   String get storageResetConfirmTitle => 'Zurücksetzen bestätigen';
@@ -832,7 +832,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get updateCheckSubtitle =>
-      'Prüfen, ob eine neuere Version von Bloomee verfügbar ist.';
+      'Prüfen, ob eine neuere Version von Pulp verfügbar ist.';
 
   @override
   String get updateAutoNotify => 'Update-Benachrichtigung';
@@ -845,7 +845,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get updateCheckTitle => 'Update-Suche';
 
   @override
-  String get updateUpToDate => 'Bloomee🌸 ist auf dem neuesten Stand!!!';
+  String get updateUpToDate => 'Pulp🌸 ist auf dem neuesten Stand!!!';
 
   @override
   String get updateViewPreRelease => 'Neueste Pre-Release ansehen';
@@ -856,8 +856,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get updateNewVersionAvailable =>
-      'Neue Version von Bloomee🌸 verfügbar!';
+  String get updateNewVersionAvailable => 'Neue Version von Pulp🌸 verfügbar!';
 
   @override
   String updateVersion(String ver, String build) {
@@ -1148,13 +1147,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aboutTipQuote =>
-      'Gefällt dir Bloomee? Eine kleine Unterstützung lässt die App weiter blühen. 🌸';
+      'Gefällt dir Pulp? Eine kleine Unterstützung lässt die App weiter blühen. 🌸';
 
   @override
   String get aboutTipButton => 'Ich möchte helfen';
 
   @override
-  String get aboutTipDesc => 'Ich möchte, dass Bloomee immer besser wird.';
+  String get aboutTipDesc => 'Ich möchte, dass Pulp immer besser wird.';
 
   @override
   String get aboutGitHub => 'GitHub';
@@ -1225,14 +1224,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Metadaten-Update für diese Quelle nicht verfügbar';
 
   @override
-  String get songInfoSearchTitle => 'In Bloomee nach diesem Song suchen';
+  String get songInfoSearchTitle => 'In Pulp nach diesem Song suchen';
 
   @override
-  String get songInfoSearchArtist =>
-      'In Bloomee nach diesem Interpreten suchen';
+  String get songInfoSearchArtist => 'In Pulp nach diesem Interpreten suchen';
 
   @override
-  String get songInfoSearchAlbum => 'In Bloomee nach diesem Album suchen';
+  String get songInfoSearchAlbum => 'In Pulp nach diesem Album suchen';
 
   @override
   String get eqTitle => 'Equalizer';
@@ -1325,7 +1323,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine Importer-Plugins geladen.\nInstalliere ein Plugin, um Playlists externer Dienste zu importieren.';
 
   @override
-  String get importBloomeeFiles => 'Bloomee-Dateien importieren';
+  String get importPulpFiles => 'Pulp-Dateien importieren';
 
   @override
   String get importM3UFiles => 'M3U-Playlist importieren';
@@ -1345,7 +1343,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get importNoteMessage =>
-      'Du kannst nur Dateien importieren, die von Bloomee erstellt wurden. Andere Dateien funktionieren nicht. Trotzdem fortfahren?';
+      'Du kannst nur Dateien importieren, die von Pulp erstellt wurden. Andere Dateien funktionieren nicht. Trotzdem fortfahren?';
 
   @override
   String get importTitle => 'Import';
@@ -1680,7 +1678,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String updateAvailableBody(String ver, String build) {
-    return 'Neue Version von Bloomee🌸 verfügbar!\n\nVersion: $ver+$build';
+    return 'Neue Version von Pulp🌸 verfügbar!\n\nVersion: $ver+$build';
   }
 
   @override
@@ -1694,7 +1692,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get pluginBootstrapTitle => 'Bloomee wird eingerichtet';
+  String get pluginBootstrapTitle => 'Pulp wird eingerichtet';
 
   @override
   String pluginBootstrapProgress(int percent) {
@@ -1751,7 +1749,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backupResetPending =>
-      'Zurücksetzen geplant. Schließe Bloomee und öffne es erneut, um den Vorgang abzuschließen.';
+      'Zurücksetzen geplant. Schließe Pulp und öffne es erneut, um den Vorgang abzuschließen.';
 
   @override
   String backupPreviewCounts(int playlists, int tracks) {
@@ -1766,7 +1764,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backupRefreshFailed =>
-      'Die Daten wurden importiert. Schließe Bloomee und öffne es erneut, um alle Einstellungen zu aktualisieren.';
+      'Die Daten wurden importiert. Schließe Pulp und öffne es erneut, um alle Einstellungen zu aktualisieren.';
 
   @override
   String get backupRecoveryCopies => 'Wiederherstellungskopien';
@@ -1827,7 +1825,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get backupStartupFailed => 'Bloomee konnte nicht starten';
+  String get backupStartupFailed => 'Pulp konnte nicht starten';
 
   @override
   String get backupStartupFailedDetails =>
@@ -1940,7 +1938,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pluginBootstrapInternetBody =>
-      'Bloomee benötigt einmalig eine Internetverbindung, um dein Land zu erkennen und die Plugin-Engine einzurichten.';
+      'Pulp benötigt einmalig eine Internetverbindung, um dein Land zu erkennen und die Plugin-Engine einzurichten.';
 
   @override
   String get buttonExit => 'Beenden';
@@ -2226,7 +2224,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Spiele einen Song ab, um deine Karte zu sehen.';
 
   @override
-  String get discordKindListening => 'Hört Bloomee';
+  String get discordKindListening => 'Hört Pulp';
 
   @override
   String get discordWhenPaused => 'Bei Pause';
@@ -2365,7 +2363,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Spielt weiter, das Fenster wird ins Dock minimiert.';
 
   @override
-  String get windowCloseQuit => 'Bloomee beenden';
+  String get windowCloseQuit => 'Pulp beenden';
 
   @override
   String get windowCloseQuitSubtitle =>
@@ -2380,11 +2378,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get windowTrayFootnote =>
-      'Klicke auf das Symbol im Infobereich, um Bloomee zurückzuholen, oder klicke mit der rechten Maustaste für die Wiedergabesteuerung.';
+      'Klicke auf das Symbol im Infobereich, um Pulp zurückzuholen, oder klicke mit der rechten Maustaste für die Wiedergabesteuerung.';
 
   @override
   String get windowTrayFootnoteMac =>
-      'Klicke auf das Symbol in der Menüleiste für die Wiedergabesteuerung oder um Bloomee zurückzuholen.';
+      'Klicke auf das Symbol in der Menüleiste für die Wiedergabesteuerung oder um Pulp zurückzuholen.';
 
   @override
   String get windowTrayFootnoteLinux =>
@@ -2406,13 +2404,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get trayPrevious => 'Zurück';
 
   @override
-  String get trayShowWindow => 'Bloomee anzeigen';
+  String get trayShowWindow => 'Pulp anzeigen';
 
   @override
-  String get trayHideWindow => 'Bloomee ausblenden';
+  String get trayHideWindow => 'Pulp ausblenden';
 
   @override
-  String get trayQuit => 'Bloomee beenden';
+  String get trayQuit => 'Pulp beenden';
 
   @override
   String get feedKindAnnouncement => 'Neuigkeiten';
@@ -2431,7 +2429,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String feedUpdateTitle(String version) {
-    return 'Bloomee $version ist verfügbar';
+    return 'Pulp $version ist verfügbar';
   }
 
   @override

@@ -1,71 +1,71 @@
-import 'package:Bloomee/services/backup/incoming_backup_service.dart';
-import 'package:Bloomee/screens/widgets/startup_failure_app.dart';
+import 'package:Pulp/services/backup/incoming_backup_service.dart';
+import 'package:Pulp/screens/widgets/startup_failure_app.dart';
 import 'dart:async';
 import 'dart:io' as io;
-import 'package:Bloomee/blocs/downloader/cubit/downloader_cubit.dart';
-import 'package:Bloomee/blocs/global_events/global_events_cubit.dart';
-import 'package:Bloomee/blocs/internet_connectivity/cubit/connectivity_cubit.dart';
-import 'package:Bloomee/blocs/lastdotfm/lastdotfm_cubit.dart';
-import 'package:Bloomee/blocs/local_music/cubit/local_music_cubit.dart';
-import 'package:Bloomee/blocs/lyrics/lyrics_cubit.dart';
-import 'package:Bloomee/blocs/mini_player/mini_player_cubit.dart';
-import 'package:Bloomee/blocs/notification/notification_cubit.dart';
-import 'package:Bloomee/blocs/history/cubit/history_cubit.dart';
-import 'package:Bloomee/blocs/explore/cubit/recently_cubit.dart';
-import 'package:Bloomee/blocs/player_overlay/player_overlay_cubit.dart';
-import 'package:Bloomee/blocs/search_suggestions/search_suggestion_bloc.dart';
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_bloc.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_event.dart';
-import 'package:Bloomee/repository/bloomee/download_repository.dart';
-import 'package:Bloomee/repository/bloomee/settings_repository.dart';
-import 'package:Bloomee/services/db/dao/cache_dao.dart';
-import 'package:Bloomee/services/db/dao/download_dao.dart';
-import 'package:Bloomee/services/db/dao/history_dao.dart';
-import 'package:Bloomee/services/db/dao/lyrics_dao.dart';
-import 'package:Bloomee/services/db/dao/library_dao.dart';
-import 'package:Bloomee/services/db/dao/playlist_dao.dart';
-import 'package:Bloomee/services/db/dao/search_history_dao.dart';
-import 'package:Bloomee/core/di/service_locator.dart';
-import 'package:Bloomee/services/db/dao/track_dao.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/blocs/timer/timer_bloc.dart';
-import 'package:Bloomee/screens/widgets/global_event_listener.dart';
-import 'package:Bloomee/screens/widgets/shortcut_indicator_overlay.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/services/bootstrap.dart';
-import 'package:Bloomee/services/audio_service_initializer.dart';
-import 'package:Bloomee/services/keyboard_shortcuts_service.dart';
-import 'package:Bloomee/services/shortcut_indicator_service.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/screens/widgets/backup_import_flow.dart';
-import 'package:Bloomee/blocs/backup/backup_cubit.dart';
-import 'package:Bloomee/utils/ticker.dart';
-import 'package:Bloomee/utils/url_checker.dart';
+import 'package:Pulp/blocs/downloader/cubit/downloader_cubit.dart';
+import 'package:Pulp/blocs/global_events/global_events_cubit.dart';
+import 'package:Pulp/blocs/internet_connectivity/cubit/connectivity_cubit.dart';
+import 'package:Pulp/blocs/lastdotfm/lastdotfm_cubit.dart';
+import 'package:Pulp/blocs/local_music/cubit/local_music_cubit.dart';
+import 'package:Pulp/blocs/lyrics/lyrics_cubit.dart';
+import 'package:Pulp/blocs/mini_player/mini_player_cubit.dart';
+import 'package:Pulp/blocs/notification/notification_cubit.dart';
+import 'package:Pulp/blocs/history/cubit/history_cubit.dart';
+import 'package:Pulp/blocs/explore/cubit/recently_cubit.dart';
+import 'package:Pulp/blocs/player_overlay/player_overlay_cubit.dart';
+import 'package:Pulp/blocs/search_suggestions/search_suggestion_bloc.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_bloc.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_event.dart';
+import 'package:Pulp/repository/pulp/download_repository.dart';
+import 'package:Pulp/repository/pulp/settings_repository.dart';
+import 'package:Pulp/services/db/dao/cache_dao.dart';
+import 'package:Pulp/services/db/dao/download_dao.dart';
+import 'package:Pulp/services/db/dao/history_dao.dart';
+import 'package:Pulp/services/db/dao/lyrics_dao.dart';
+import 'package:Pulp/services/db/dao/library_dao.dart';
+import 'package:Pulp/services/db/dao/playlist_dao.dart';
+import 'package:Pulp/services/db/dao/search_history_dao.dart';
+import 'package:Pulp/core/di/service_locator.dart';
+import 'package:Pulp/services/db/dao/track_dao.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/blocs/timer/timer_bloc.dart';
+import 'package:Pulp/screens/widgets/global_event_listener.dart';
+import 'package:Pulp/screens/widgets/shortcut_indicator_overlay.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/services/bootstrap.dart';
+import 'package:Pulp/services/audio_service_initializer.dart';
+import 'package:Pulp/services/keyboard_shortcuts_service.dart';
+import 'package:Pulp/services/shortcut_indicator_service.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/screens/widgets/backup_import_flow.dart';
+import 'package:Pulp/blocs/backup/backup_cubit.dart';
+import 'package:Pulp/utils/ticker.dart';
+import 'package:Pulp/utils/url_checker.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/l10n/language_options.dart';
-import 'package:Bloomee/blocs/add_to_playlist/cubit/add_to_playlist_cubit.dart';
-import 'package:Bloomee/blocs/library/cubit/library_items_cubit.dart';
-import 'package:Bloomee/plugins/blocs/import/content_import_cubit.dart';
-import 'package:Bloomee/routes/app_router.dart';
-import 'package:Bloomee/blocs/current_playlist/cubit/current_playlist_cubit.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/language_options.dart';
+import 'package:Pulp/blocs/add_to_playlist/cubit/add_to_playlist_cubit.dart';
+import 'package:Pulp/blocs/library/cubit/library_items_cubit.dart';
+import 'package:Pulp/plugins/blocs/import/content_import_cubit.dart';
+import 'package:Pulp/routes/app_router.dart';
+import 'package:Pulp/blocs/current_playlist/cubit/current_playlist_cubit.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:responsive_framework/responsive_framework.dart';
-import 'blocs/media_player/bloomee_player_cubit.dart';
+import 'blocs/media_player/pulp_player_cubit.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
-import 'package:Bloomee/services/desktop_window.dart';
-import 'package:Bloomee/services/discord_service.dart';
-import 'package:Bloomee/screens/widgets/window_frame.dart';
-import 'package:Bloomee/screens/widgets/onboarding_overlay.dart';
-import 'package:Bloomee/screens/widgets/plugin_bootstrap_overlay.dart';
-import 'package:Bloomee/services/onboarding_service.dart';
-import 'package:Bloomee/services/plugin_bootstrap_service.dart';
-import 'package:Bloomee/plugins/services/plugin_repository_service.dart';
-import 'package:Bloomee/services/shared_url_resolver_service.dart';
+import 'package:Pulp/services/desktop_window.dart';
+import 'package:Pulp/services/discord_service.dart';
+import 'package:Pulp/screens/widgets/window_frame.dart';
+import 'package:Pulp/screens/widgets/onboarding_overlay.dart';
+import 'package:Pulp/screens/widgets/plugin_bootstrap_overlay.dart';
+import 'package:Pulp/services/onboarding_service.dart';
+import 'package:Pulp/services/plugin_bootstrap_service.dart';
+import 'package:Pulp/plugins/services/plugin_repository_service.dart';
+import 'package:Pulp/services/shared_url_resolver_service.dart';
 
 Future<void> processIncomingText(String text) async {
   if (isUrl(text)) {
@@ -107,7 +107,7 @@ Future<void> _handleYoutubeVideoIntent(String url) async {
 
   final track = result.track;
   if (result.status == SharedUrlResolveStatus.success && track != null) {
-    final player = await PlayerInitializer().getBloomeeMusicPlayer();
+    final player = await PlayerInitializer().getPulpMusicPlayer();
     await player.updateQueueTracks([track], doPlay: true);
     SnackbarService.showMessage('Playing: ${track.title}');
     return;
@@ -128,11 +128,11 @@ Future<void> setHighRefreshRate() async {
   }
 }
 
-late BloomeePlayerCubit bloomeePlayerCubit;
+late PulpPlayerCubit pulpPlayerCubit;
 Future<void> setupPlayerCubit() async {
   await setupAudioSession();
-  final player = await PlayerInitializer().getBloomeeMusicPlayer();
-  bloomeePlayerCubit = BloomeePlayerCubit(player);
+  final player = await PlayerInitializer().getPulpMusicPlayer();
+  pulpPlayerCubit = PulpPlayerCubit(player);
 }
 
 Future<void> main(List<String> arguments) async {
@@ -200,7 +200,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   Future<void> _ensurePlayerHealthyOnResume() async {
     try {
-      final player = await PlayerInitializer().getBloomeeMusicPlayer();
+      final player = await PlayerInitializer().getPulpMusicPlayer();
       if (!player.isPlayerHealthy) {
         await player.revive();
       }
@@ -271,7 +271,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _incomingFiles?.dispose();
     if (!_disposed.isCompleted) _disposed.complete();
-    bloomeePlayerCubit.close();
+    pulpPlayerCubit.close();
     if (io.Platform.isWindows || io.Platform.isLinux || io.Platform.isMacOS) {
       DiscordService.clearPresence();
     }
@@ -315,7 +315,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             create: (_) => BackupCubit(
                 ServiceLocator.backupRepository, ServiceLocator.backupFiles,
                 refreshPreferences:
-                    bloomeePlayerCubit.bloomeePlayer.reloadPreferences)),
+                    pulpPlayerCubit.pulpPlayer.reloadPreferences)),
         BlocProvider(
           create: (context) => PluginBloc(
             pluginService: ServiceLocator.pluginService,
@@ -326,12 +326,12 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           lazy: false,
         ),
         BlocProvider(
-          create: (context) => bloomeePlayerCubit,
+          create: (context) => pulpPlayerCubit,
           lazy: false,
         ),
         BlocProvider(
             create: (context) =>
-                MiniPlayerCubit(playerCubit: bloomeePlayerCubit),
+                MiniPlayerCubit(playerCubit: pulpPlayerCubit),
             lazy: true),
         BlocProvider(
           create: (context) => SettingsCubit(
@@ -348,7 +348,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         ),
         BlocProvider(
             create: (context) => TimerBloc(
-                ticker: const Ticker(), bloomeePlayer: bloomeePlayerCubit)),
+                ticker: const Ticker(), pulpPlayer: pulpPlayerCubit)),
         BlocProvider(
           create: (context) => ConnectivityCubit(),
           lazy: false,
@@ -390,7 +390,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         ),
         BlocProvider(
           create: (context) => LyricsCubit(
-            bloomeePlayerCubit,
+            pulpPlayerCubit,
             lyricsDao: LyricsDAO(DBProvider.db),
             settingsDao: SettingsDAO(DBProvider.db),
             pluginService: ServiceLocator.pluginService,
@@ -398,7 +398,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         ),
         BlocProvider(
           create: (context) => LastdotfmCubit(
-            playerCubit: bloomeePlayerCubit,
+            playerCubit: pulpPlayerCubit,
             cacheDao: CacheDAO(DBProvider.db),
             settingsDao: SettingsDAO(DBProvider.db),
             pluginService: ServiceLocator.pluginService,
@@ -436,9 +436,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           lazy: true,
         ),
       ],
-      child: BlocBuilder<BloomeePlayerCubit, BloomeePlayerState>(
+      child: BlocBuilder<PulpPlayerCubit, PulpPlayerState>(
         builder: (context, state) {
-          if (state is BloomeePlayerInitial) {
+          if (state is PulpPlayerInitial) {
             return const Center(
               child: SizedBox(
                 width: 50,

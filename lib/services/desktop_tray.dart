@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:Bloomee/services/audio_service_initializer.dart';
-import 'package:Bloomee/services/bloomee_player.dart';
-import 'package:Bloomee/services/desktop_window.dart';
+import 'package:Pulp/services/audio_service_initializer.dart';
+import 'package:Pulp/services/pulp_player.dart';
+import 'package:Pulp/services/desktop_window.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:tray_manager/tray_manager.dart';
@@ -24,7 +24,7 @@ abstract final class DesktopTray {
   static bool get isAvailable => _available;
 
   static final _listener = _TrayListener();
-  static BloomeeMusicPlayer? _player;
+  static PulpMusicPlayer? _player;
   static final _subscriptions = <StreamSubscription<dynamic>>[];
 
   /// What the menu currently shows; it is rebuilt only when this changes.
@@ -44,7 +44,7 @@ abstract final class DesktopTray {
     }
     trayManager.addListener(_listener);
     try {
-      final player = await PlayerInitializer().getBloomeeMusicPlayer();
+      final player = await PlayerInitializer().getPulpMusicPlayer();
       _player = player;
       _subscriptions
         ..add(player.mediaItem.listen((_) => refresh()))
@@ -114,7 +114,7 @@ abstract final class DesktopTray {
       await trayManager.setContextMenu(menu);
       if (!Platform.isLinux) {
         // Windows limits tooltips to 127 characters.
-        final tip = nowPlaying == null ? 'Bloomee' : 'Bloomee\n$nowPlaying';
+        final tip = nowPlaying == null ? 'Pulp' : 'Pulp\n$nowPlaying';
         await trayManager
             .setToolTip(tip.length > 127 ? '${tip.substring(0, 126)}…' : tip);
       }

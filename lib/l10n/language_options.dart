@@ -1,4 +1,4 @@
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 
 class LanguageOption {

@@ -2,17 +2,17 @@ import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:Bloomee/core/constants/sentinel_values.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/plugins/utils/media_id.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/services/discord/discord_presence_settings.dart';
-import 'package:Bloomee/src/rust/api/discord.dart';
+import 'package:Pulp/core/constants/sentinel_values.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/plugins/utils/media_id.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/services/discord/discord_presence_settings.dart';
+import 'package:Pulp/src/rust/api/discord.dart';
 import 'package:flutter/foundation.dart';
 
-export 'package:Bloomee/services/discord/discord_presence_settings.dart';
+export 'package:Pulp/services/discord/discord_presence_settings.dart';
 
 /// Discord Rich Presence front-end.
 ///
@@ -25,7 +25,7 @@ class DiscordService {
   DiscordService._();
 
   static const _clientId = '1512528534667661443';
-  static const _repoUrl = 'https://github.com/HemantKArya/BloomeeTunes';
+  static const _repoUrl = 'https://github.com/Anuj6112008/Pulp';
   static const pauseGrace = Duration(minutes: 5);
 
   /// Seek / resume larger than this re-anchors Discord's time bar.
@@ -209,7 +209,7 @@ class DiscordService {
     final cover = s.showArtwork ? _cover(track) : null;
     final songUrl = _web(track.url);
     return DiscordActivity(
-      // Always "Listening to Bloomee".
+      // Always "Listening to Pulp".
       kind: DiscordActivityKind.listening,
       statusDisplay: s.statusDisplay,
       details: title,
@@ -234,11 +234,14 @@ class DiscordService {
           : null,
       // Discord shows buttons to friends only (never on your own profile).
       // The title already links to the song, so one button is enough.
-      buttons: const [DiscordButton(label: getBloomeeLabel, url: _repoUrl)],
+      // No button when no public repo is configured yet.
+      buttons: _repoUrl.isEmpty
+          ? const []
+          : [DiscordButton(label: getPulpLabel, url: _repoUrl)],
     );
   }
 
-  static const getBloomeeLabel = 'Get Bloomee 🌸';
+  static const getPulpLabel = 'Get Pulp';
 
   /// Artist names for the second line. Some sources pad the artist list
   /// with the album or release year ("Artist, Album, 2025"); those, blanks

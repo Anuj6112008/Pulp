@@ -1,4 +1,4 @@
-import 'package:Bloomee/screens/widgets/desktop_player_layout.dart';
+import 'package:Pulp/screens/widgets/desktop_player_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

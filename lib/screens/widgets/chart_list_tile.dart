@@ -1,11 +1,11 @@
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/screens/screen/chart/chart_view.dart';
-import 'package:Bloomee/utils/load_image.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/screens/screen/chart/chart_view.dart';
+import 'package:Pulp/utils/load_image.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
 import 'package:icons_plus/icons_plus.dart';
 
 /// A rich list tile for chart items with rank, trend indicator, artwork,

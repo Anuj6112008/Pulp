@@ -1,25 +1,25 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:Bloomee/core/di/service_locator.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_bloc.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_event.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_state.dart';
-import 'package:Bloomee/screens/widgets/animated_list_item.dart';
-import 'package:Bloomee/screens/widgets/bloomee_ui_kit/bloomee_dialog.dart';
-import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/src/rust/api/plugin/manifest.dart';
-import 'package:Bloomee/src/rust/api/plugin/plugin_info.dart';
-import 'package:Bloomee/src/rust/api/plugin/types.dart';
+import 'package:Pulp/core/di/service_locator.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_bloc.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_event.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_state.dart';
+import 'package:Pulp/screens/widgets/animated_list_item.dart';
+import 'package:Pulp/screens/widgets/pulp_ui_kit/pulp_dialog.dart';
+import 'package:Pulp/screens/widgets/sign_board_widget.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/src/rust/api/plugin/manifest.dart';
+import 'package:Pulp/src/rust/api/plugin/plugin_info.dart';
+import 'package:Pulp/src/rust/api/plugin/types.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
-import 'package:Bloomee/screens/screen/home_views/plugin_repository_view.dart';
-import 'package:Bloomee/plugins/blocs/repository/plugin_repository_cubit.dart';
-import 'package:Bloomee/plugins/utils/plugin_constants.dart';
+import 'package:Pulp/screens/screen/home_views/plugin_repository_view.dart';
+import 'package:Pulp/plugins/blocs/repository/plugin_repository_cubit.dart';
+import 'package:Pulp/plugins/utils/plugin_constants.dart';
 
 class PluginManagerScreen extends StatefulWidget {
   const PluginManagerScreen({super.key});
@@ -1008,14 +1008,14 @@ class _PluginDetailSheet extends StatelessWidget {
     final bloc = context.read<PluginBloc>();
     final l10n = AppLocalizations.of(context)!;
 
-    showBloomeeDialog(
+    showPulpDialog(
       context: context,
       title: l10n.pluginManagerDeleteTitle,
       subtitle: l10n.pluginManagerDeleteMessage(pluginName),
       icon: Icons.delete_outline_rounded,
       actions: [
-        BloomeeDialogAction.text(l10n.pluginManagerCancel),
-        BloomeeDialogAction.filled(
+        PulpDialogAction.text(l10n.pluginManagerCancel),
+        PulpDialogAction.filled(
           l10n.pluginManagerDeleteAction,
           isDestructive: true,
           onPressed: () {
@@ -1035,13 +1035,13 @@ class _PluginDetailSheet extends StatelessWidget {
   void _confirmStorageCleanup(BuildContext context, PluginBloc bloc,
       String pluginId, String pluginName) {
     final l10n = AppLocalizations.of(context)!;
-    showBloomeeDialog(
+    showPulpDialog(
       context: context,
       title: l10n.pluginManagerDeleteStorageTitle,
       subtitle: l10n.pluginManagerDeleteStorageMessage(pluginName),
       icon: Icons.storage_outlined,
       actions: [
-        BloomeeDialogAction.text(
+        PulpDialogAction.text(
           l10n.pluginManagerDeleteStorageKeep,
           onPressed: () {
             if (context.mounted) Navigator.of(context).pop();
@@ -1051,7 +1051,7 @@ class _PluginDetailSheet extends StatelessWidget {
                 cleanStorage: false));
           },
         ),
-        BloomeeDialogAction.filled(
+        PulpDialogAction.filled(
           l10n.pluginManagerDeleteStorageRemove,
           isDestructive: true,
           onPressed: () {

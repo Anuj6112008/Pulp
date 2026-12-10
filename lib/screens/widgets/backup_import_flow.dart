@@ -1,15 +1,15 @@
-import 'package:Bloomee/blocs/backup/backup_cubit.dart';
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/core/models/backup/backup_document.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/services/backup/serial_executor.dart';
+import 'package:Pulp/blocs/backup/backup_cubit.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/core/models/backup/backup_document.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/services/backup/serial_executor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:Bloomee/blocs/current_playlist/cubit/current_playlist_cubit.dart';
+import 'package:Pulp/blocs/current_playlist/cubit/current_playlist_cubit.dart';
 import 'dart:async';
-import 'package:Bloomee/blocs/downloader/cubit/downloader_cubit.dart';
-import 'package:Bloomee/core/models/backup/recovery_copy.dart';
+import 'package:Pulp/blocs/downloader/cubit/downloader_cubit.dart';
+import 'package:Pulp/core/models/backup/recovery_copy.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
 

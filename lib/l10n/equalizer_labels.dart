@@ -1,4 +1,4 @@
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 
 /// Translate display names while keeping stored preset identifiers stable.
 String equalizerPresetLabel(AppLocalizations l10n, String preset) =>

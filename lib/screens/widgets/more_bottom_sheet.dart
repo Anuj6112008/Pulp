@@ -5,18 +5,18 @@ import 'package:icons_plus/icons_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:Bloomee/blocs/add_to_playlist/cubit/add_to_playlist_cubit.dart';
-import 'package:Bloomee/blocs/downloader/cubit/downloader_cubit.dart';
-import 'package:Bloomee/blocs/library/cubit/library_items_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/constants/route_paths.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/screens/widgets/smart_replace_dialog.dart';
-import 'package:Bloomee/screens/widgets/song_tile.dart';
-import 'package:Bloomee/services/song_metadata_refresh_service.dart';
+import 'package:Pulp/blocs/add_to_playlist/cubit/add_to_playlist_cubit.dart';
+import 'package:Pulp/blocs/downloader/cubit/downloader_cubit.dart';
+import 'package:Pulp/blocs/library/cubit/library_items_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/constants/route_paths.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/screens/widgets/smart_replace_dialog.dart';
+import 'package:Pulp/screens/widgets/song_tile.dart';
+import 'package:Pulp/services/song_metadata_refresh_service.dart';
 
 void showMoreBottomSheet(
   BuildContext context,
@@ -27,7 +27,7 @@ void showMoreBottomSheet(
   bool showPlayNext = true,
   VoidCallback? onDelete,
 }) {
-  final playerCubit = context.read<BloomeePlayerCubit>();
+  final playerCubit = context.read<PulpPlayerCubit>();
   final libraryCubit = context.read<LibraryItemsCubit>();
   final playlistCubit = context.read<AddToPlaylistCubit>();
   final downloaderCubit = context.read<DownloaderCubit>();
@@ -144,8 +144,8 @@ class _TrackOptionsBottomSheet extends StatelessWidget {
                                 accent: Theme.of(context).colorScheme.primary,
                                 onTap: (ctx) {
                                   ctx
-                                      .read<BloomeePlayerCubit>()
-                                      .bloomeePlayer
+                                      .read<PulpPlayerCubit>()
+                                      .pulpPlayer
                                       .updateQueueTracks([song], doPlay: true);
                                   Navigator.pop(ctx);
                                   SnackbarService.showMessage(
@@ -159,8 +159,8 @@ class _TrackOptionsBottomSheet extends StatelessWidget {
                                 accent: Theme.of(context).colorScheme.tertiary,
                                 onTap: (ctx) {
                                   ctx
-                                      .read<BloomeePlayerCubit>()
-                                      .bloomeePlayer
+                                      .read<PulpPlayerCubit>()
+                                      .pulpPlayer
                                       .addPlayNextTrack(song);
                                   Navigator.pop(ctx);
                                   SnackbarService.showMessage(
@@ -174,8 +174,8 @@ class _TrackOptionsBottomSheet extends StatelessWidget {
                                 accent: Theme.of(context).colorScheme.secondary,
                                 onTap: (ctx) {
                                   ctx
-                                      .read<BloomeePlayerCubit>()
-                                      .bloomeePlayer
+                                      .read<PulpPlayerCubit>()
+                                      .pulpPlayer
                                       .addQueueTrack(song);
                                   Navigator.pop(ctx);
                                   SnackbarService.showMessage(
@@ -223,7 +223,7 @@ class _TrackOptionsBottomSheet extends StatelessWidget {
                         title: l10n.songInfoUpdateMetadata,
                         onTap: (ctx) async {
                           final player =
-                              ctx.read<BloomeePlayerCubit>().bloomeePlayer;
+                              ctx.read<PulpPlayerCubit>().pulpPlayer;
                           Navigator.pop(ctx);
 
                           final result =

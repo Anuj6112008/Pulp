@@ -1,10 +1,10 @@
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/about.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/about.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
 
 // The final changelog string for testing all features
 const String changelogText = """

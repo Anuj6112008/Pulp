@@ -11,10 +11,10 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/src/rust/api/matching.dart' as matching;
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/src/rust/api/matching.dart' as matching;
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 
 // ══════════════════════════════════════════════════════════════════════════════
 // Public data types

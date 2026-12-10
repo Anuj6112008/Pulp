@@ -1,1 +1,1 @@
-export 'package:Bloomee/src/rust/api/plugin/models.dart';
+export 'package:Pulp/src/rust/api/plugin/models.dart';

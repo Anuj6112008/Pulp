@@ -1,6 +1,6 @@
 # Backup and import
 
-Bloomee exports portable JSON. Internal recovery copies are compact Isar snapshots.
+Pulp exports portable JSON. Internal recovery copies are compact Isar snapshots.
 An Isar snapshot is an import source, never a replacement for the live database file.
 
 ## Ownership
@@ -72,7 +72,7 @@ the historical report's OnePlus device is not available.
 
 ```json
 {
-  "format": "bloomee",
+  "format": "pulp",
   "schemaVersion": 1,
   "kind": "backup",
   "createdAt": "2026-10-20T12:00:00.000Z",
@@ -135,7 +135,7 @@ The activity consumes `content://`/`file://` streams while permission is availab
 
 The picker has an all-files fallback because provider MIME labels and extensions vary. No URI is interpreted as a filesystem path. Save As uses the installed file picker's `ACTION_CREATE_DOCUMENT` implementation; its mobile return value is treated as an opaque locator. Sharing is a separate action. These follow Android's [Storage Access Framework](https://developer.android.com/training/data-storage/shared/documents-files).
 
-Android cannot guarantee that every file manager offers Bloomee for an opaque URI with an incorrect MIME type. The in-app picker remains available for those files.
+Android cannot guarantee that every file manager offers Pulp for an opaque URI with an incorrect MIME type. The in-app picker remains available for those files.
 
 Flutter's default deep-link handler is explicitly disabled for this activity so
 document URIs cannot also navigate GoRouter to an unknown route. This follows

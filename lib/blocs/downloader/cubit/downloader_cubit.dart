@@ -1,21 +1,21 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
-import 'package:Bloomee/services/download/download_storage.dart';
+import 'package:Pulp/services/download/download_storage.dart';
 
-import 'package:Bloomee/blocs/library/cubit/library_items_cubit.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/services/download/rust_download_service.dart';
-import 'package:Bloomee/src/rust/api/downloader/types.dart';
-import 'package:Bloomee/utils/download_types.dart';
+import 'package:Pulp/blocs/library/cubit/library_items_cubit.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/services/download/rust_download_service.dart';
+import 'package:Pulp/src/rust/api/downloader/types.dart';
+import 'package:Pulp/utils/download_types.dart';
 import 'package:path/path.dart' as path;
-import 'package:Bloomee/blocs/internet_connectivity/cubit/connectivity_cubit.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/repository/bloomee/download_repository.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/services/db/global_db.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
+import 'package:Pulp/blocs/internet_connectivity/cubit/connectivity_cubit.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/repository/pulp/download_repository.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/services/db/global_db.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:path_provider/path_provider.dart';
@@ -189,7 +189,7 @@ class DownloaderCubit extends Cubit<DownloaderState> {
     await _downloadService.initialize(
       pluginManager: _pluginService.manager,
       stateDir: path.join(supportDirectory.path, 'download_manager'),
-      tempDir: path.join(tempDirectory.path, 'bloomee_downloads'),
+      tempDir: path.join(tempDirectory.path, 'pulp_downloads'),
     );
 
     _downloadSubscription ??= _downloadService.events.listen(

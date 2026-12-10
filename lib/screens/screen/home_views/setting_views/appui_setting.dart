@@ -1,17 +1,17 @@
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/core/di/service_locator.dart';
-import 'package:Bloomee/plugins/blocs/chart/chart_bloc.dart';
-import 'package:Bloomee/plugins/blocs/chart/chart_event.dart';
-import 'package:Bloomee/plugins/blocs/chart/chart_state.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_bloc.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/core/di/service_locator.dart';
+import 'package:Pulp/plugins/blocs/chart/chart_bloc.dart';
+import 'package:Pulp/plugins/blocs/chart/chart_event.dart';
+import 'package:Pulp/plugins/blocs/chart/chart_state.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_bloc.dart';
 
-import 'package:Bloomee/services/scrobble/lastfm_api.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/setting_shared_widgets.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
+import 'package:Pulp/services/scrobble/lastfm_api.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/setting_shared_widgets.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
 import 'package:flutter/material.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
 
 class AppUISettings extends StatefulWidget {

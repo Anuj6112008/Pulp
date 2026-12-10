@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:Bloomee/services/backup/backup_files.dart';
+import 'package:Pulp/services/backup/backup_files.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,7 +45,7 @@ void main() {
   late TestPicker picker;
 
   setUp(() async {
-    root = await Directory.systemTemp.createTemp('bloomee_transport_test_');
+    root = await Directory.systemTemp.createTemp('pulp_transport_test_');
     picker = TestPicker();
     FilePicker.platform = picker;
     binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -106,6 +106,6 @@ void main() {
     expect(utf8.encode(name).length, lessThanOrEqualTo(160));
     expect(name.endsWith('.json'), true);
     expect(BackupFiles.safeName('../sample.json'), 'sample.json');
-    expect(BackupFiles.safeName('..'), 'bloomee.json');
+    expect(BackupFiles.safeName('..'), 'pulp.json');
   });
 }

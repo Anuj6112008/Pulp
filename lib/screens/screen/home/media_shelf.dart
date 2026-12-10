@@ -1,14 +1,14 @@
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/events/global_event_bus.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/models/media_playlist_model.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_bloc.dart';
-import 'package:Bloomee/screens/screen/common_views/album_view.dart';
-import 'package:Bloomee/screens/screen/common_views/artist_view.dart';
-import 'package:Bloomee/screens/screen/common_views/playlist_view.dart';
-import 'package:Bloomee/screens/screen/home/home_layout.dart';
-import 'package:Bloomee/utils/load_image.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/events/global_event_bus.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/models/media_playlist_model.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_bloc.dart';
+import 'package:Pulp/screens/screen/common_views/album_view.dart';
+import 'package:Pulp/screens/screen/common_views/artist_view.dart';
+import 'package:Pulp/screens/screen/common_views/playlist_view.dart';
+import 'package:Pulp/screens/screen/home/home_layout.dart';
+import 'package:Pulp/utils/load_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
@@ -148,7 +148,7 @@ class _HomeMediaShelfState extends State<HomeMediaShelf> {
             ),
         ];
         final index = tracks.indexWhere((t) => t.id == track.id);
-        context.read<BloomeePlayerCubit>().bloomeePlayer.loadPlaylist(
+        context.read<PulpPlayerCubit>().pulpPlayer.loadPlaylist(
               Playlist(tracks: tracks, title: widget.section.title),
               idx: index < 0 ? 0 : index,
               doPlay: true,

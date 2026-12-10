@@ -1,8 +1,8 @@
 @TestOn('windows')
 library;
 
-import 'package:Bloomee/screens/widgets/window_frame.dart';
-import 'package:Bloomee/services/desktop_window.dart';
+import 'package:Pulp/screens/widgets/window_frame.dart';
+import 'package:Pulp/services/desktop_window.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

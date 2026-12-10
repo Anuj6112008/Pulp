@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:Bloomee/blocs/lyrics/lyrics_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/models/lyrics_models.dart';
-import 'package:Bloomee/services/db/dao/lyrics_dao.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart'
+import 'package:Pulp/blocs/lyrics/lyrics_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/models/lyrics_models.dart';
+import 'package:Pulp/services/db/dao/lyrics_dao.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart'
     show Track, Artwork, ImageLayout;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
@@ -56,7 +56,7 @@ const nextTrack = Track(
 void main() {
   Future<(LyricsCubit, _Store)> setup() async {
     final player = TestMusicPlayer();
-    final playerCubit = BloomeePlayerCubit(player);
+    final playerCubit = PulpPlayerCubit(player);
     final store = _Store();
     final lyrics = LyricsCubit(playerCubit,
         lyricsDao: store, settingsDao: _Settings(), pluginService: _Plugins());

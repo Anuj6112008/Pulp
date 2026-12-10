@@ -4,16 +4,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:audio_service/audio_service.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 
-import 'package:Bloomee/screens/screen/common_views/song_info_screen.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/blocs/downloader/cubit/downloader_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/models/exported.dart' hide MediaItem;
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/screens/widgets/media_metadata_links.dart';
-import 'package:Bloomee/utils/load_image.dart';
+import 'package:Pulp/screens/screen/common_views/song_info_screen.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/blocs/downloader/cubit/downloader_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/models/exported.dart' hide MediaItem;
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/screens/widgets/media_metadata_links.dart';
+import 'package:Pulp/screens/widgets/press_scale.dart';
+import 'package:Pulp/utils/load_image.dart';
 
 class SongCardWidget extends StatelessWidget {
   final Track song;
@@ -57,21 +58,21 @@ class SongCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final playerCubit = context.read<BloomeePlayerCubit>();
+    final playerCubit = context.read<PulpPlayerCubit>();
 
     if (isCurrentTrack != null) {
       return _buildCard(context, playerCubit, isCurrentTrack!);
     }
     return StreamBuilder<MediaItem?>(
-      stream: playerCubit.bloomeePlayer.mediaItem,
-      initialData: playerCubit.bloomeePlayer.mediaItem.valueOrNull,
+      stream: playerCubit.pulpPlayer.mediaItem,
+      initialData: playerCubit.pulpPlayer.mediaItem.valueOrNull,
       builder: (context, snapshot) =>
           _buildCard(context, playerCubit, snapshot.data?.id == song.id),
     );
   }
 
   Widget _buildCard(
-      BuildContext context, BloomeePlayerCubit playerCubit, bool isPlaying) {
+      BuildContext context, PulpPlayerCubit playerCubit, bool isPlaying) {
     final l10n = AppLocalizations.of(context)!;
 
     return AnimatedContainer(
@@ -85,7 +86,9 @@ class SongCardWidget extends StatelessWidget {
             : Colors.transparent,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: Material(
+      child: PressScale(
+        scaleDown: 0.985,
+        child: Material(
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
@@ -246,7 +249,7 @@ class SongCardWidget extends StatelessWidget {
                         iconColor: Colors.redAccent.withValues(alpha: 0.9),
                         onTap: () {
                           try {
-                            if (playerCubit.bloomeePlayer.currentMedia.id !=
+                            if (playerCubit.pulpPlayer.currentMedia.id !=
                                 song.id) {
                               context
                                   .read<DownloaderCubit>()
@@ -277,6 +280,7 @@ class SongCardWidget extends StatelessWidget {
               ],
             ),
           ),
+        ),
         ),
       ),
     );

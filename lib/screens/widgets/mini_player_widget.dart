@@ -1,16 +1,16 @@
 import 'dart:math';
 import 'dart:ui';
 
-import 'package:Bloomee/blocs/add_to_playlist/cubit/add_to_playlist_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/mini_player/mini_player_cubit.dart';
-import 'package:Bloomee/blocs/player_overlay/player_overlay_cubit.dart';
-import 'package:Bloomee/core/constants/route_paths.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/screens/widgets/media_metadata_links.dart';
-import 'package:Bloomee/screens/widgets/player_view_activity.dart';
-import 'package:Bloomee/screens/widgets/ambient_artwork_texture.dart';
-import 'package:Bloomee/utils/load_image.dart';
+import 'package:Pulp/blocs/add_to_playlist/cubit/add_to_playlist_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/mini_player/mini_player_cubit.dart';
+import 'package:Pulp/blocs/player_overlay/player_overlay_cubit.dart';
+import 'package:Pulp/core/constants/route_paths.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/screens/widgets/media_metadata_links.dart';
+import 'package:Pulp/screens/widgets/player_view_activity.dart';
+import 'package:Pulp/screens/widgets/ambient_artwork_texture.dart';
+import 'package:Pulp/utils/load_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -132,7 +132,7 @@ class _MiniPlayerCardState extends State<MiniPlayerCard>
 
   void _onHorizontalDragEnd(DragEndDetails details) {
     final velocity = details.primaryVelocity ?? 0;
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
 
     if (_dragOffset < -_swipeThreshold || velocity < -600) {
       HapticFeedback.mediumImpact();
@@ -203,8 +203,8 @@ class _MiniPlayerCardState extends State<MiniPlayerCard>
                             onPressed: () {
                               HapticFeedback.lightImpact();
                               context
-                                  .read<BloomeePlayerCubit>()
-                                  .bloomeePlayer
+                                  .read<PulpPlayerCubit>()
+                                  .pulpPlayer
                                   .skipToPrevious();
                             },
                           ),
@@ -216,8 +216,8 @@ class _MiniPlayerCardState extends State<MiniPlayerCard>
                             onPressed: () {
                               HapticFeedback.lightImpact();
                               context
-                                  .read<BloomeePlayerCubit>()
-                                  .bloomeePlayer
+                                  .read<PulpPlayerCubit>()
+                                  .pulpPlayer
                                   .skipToNext();
                             },
                           ),
@@ -467,7 +467,7 @@ class _PlayPauseButton extends StatelessWidget {
         size: 22,
         onPressed: () {
           HapticFeedback.mediumImpact();
-          context.read<BloomeePlayerCubit>().bloomeePlayer.rewind();
+          context.read<PulpPlayerCubit>().pulpPlayer.rewind();
         },
       );
     }
@@ -476,8 +476,8 @@ class _PlayPauseButton extends StatelessWidget {
       onTap: () {
         HapticFeedback.lightImpact();
         state.isPlaying
-            ? context.read<BloomeePlayerCubit>().bloomeePlayer.pause()
-            : context.read<BloomeePlayerCubit>().bloomeePlayer.play();
+            ? context.read<PulpPlayerCubit>().pulpPlayer.pause()
+            : context.read<PulpPlayerCubit>().pulpPlayer.play();
       },
       child: Container(
         width: 42,
@@ -549,7 +549,7 @@ class _GlowingProgressBar extends StatelessWidget {
       height: 3,
       child: StreamBuilder<ProgressBarStreams>(
         stream: PlayerViewActivity.isActive(context)
-            ? context.read<BloomeePlayerCubit>().progressStreams
+            ? context.read<PulpPlayerCubit>().progressStreams
             : null,
         builder: (context, snapshot) {
           double fraction = 0;

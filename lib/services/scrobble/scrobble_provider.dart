@@ -1,4 +1,4 @@
-import 'package:Bloomee/services/scrobble/lastfm_api.dart';
+import 'package:Pulp/services/scrobble/lastfm_api.dart';
 
 /// A scrobbling backend (Last.fm today, ListenBrainz later).
 abstract class ScrobbleProvider {

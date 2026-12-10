@@ -1,4 +1,4 @@
-import 'package:Bloomee/services/scrobble/playback_session_tracker.dart';
+import 'package:Pulp/services/scrobble/playback_session_tracker.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

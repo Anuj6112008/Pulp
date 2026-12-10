@@ -3,15 +3,15 @@ library;
 import 'dart:io' show Platform, exit;
 import 'dart:ui';
 
-import 'package:Bloomee/core/di/service_locator.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/l10n/language_options.dart';
-import 'package:Bloomee/plugins/services/plugin_repository_service.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/services/plugin_bootstrap_service.dart';
+import 'package:Pulp/core/di/service_locator.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/language_options.dart';
+import 'package:Pulp/plugins/services/plugin_repository_service.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/services/plugin_bootstrap_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -247,7 +247,7 @@ class _SpinnerBody extends StatelessWidget {
           ),
           const SizedBox(height: 32),
           Text(
-            l10n?.pluginBootstrapTitle ?? 'Setting up Bloomee',
+            l10n?.pluginBootstrapTitle ?? 'Setting up Pulp',
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white,

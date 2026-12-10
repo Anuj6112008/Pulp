@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:Bloomee/core/models/backup/backup_document.dart';
-import 'package:Bloomee/services/backup/serial_executor.dart';
+import 'package:Pulp/core/models/backup/backup_document.dart';
+import 'package:Pulp/services/backup/serial_executor.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> sample() => {
-      'format': 'bloomee',
+      'format': 'pulp',
       'schemaVersion': 1,
       'kind': 'backup',
       'tracks': [
@@ -122,7 +122,7 @@ void main() {
   test('canonical single-track files get an Imported destination automatically',
       () {
     final document = BackupDocument.fromMap({
-      'format': 'bloomee',
+      'format': 'pulp',
       'schemaVersion': 1,
       'kind': 'track',
       'tracks': [

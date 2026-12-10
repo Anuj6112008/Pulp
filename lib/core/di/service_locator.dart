@@ -7,20 +7,20 @@
 /// before [runApp] so that registered services are available at widget-tree build time.
 library service_locator;
 
-import 'package:Bloomee/repository/backup/backup_repository.dart';
-import 'package:Bloomee/services/backup/backup_files.dart';
-import 'package:Bloomee/services/db/dao/backup_dao.dart';
-import 'package:Bloomee/services/cache/plugin_cache_repository.dart';
-import 'package:Bloomee/services/cache/plugin_cache_store.dart';
-import 'package:Bloomee/services/cache/plugin_cache_writer.dart';
-import 'package:Bloomee/services/db/dao/cache_dao.dart';
-import 'package:Bloomee/services/db/dao/plugin_storage_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/services/plugin/plugin_event_bus.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/services/plugin/plugin_storage_service.dart';
-import 'package:Bloomee/plugins/services/plugin_repository_service.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
+import 'package:Pulp/repository/backup/backup_repository.dart';
+import 'package:Pulp/services/backup/backup_files.dart';
+import 'package:Pulp/services/db/dao/backup_dao.dart';
+import 'package:Pulp/services/cache/plugin_cache_repository.dart';
+import 'package:Pulp/services/cache/plugin_cache_store.dart';
+import 'package:Pulp/services/cache/plugin_cache_writer.dart';
+import 'package:Pulp/services/db/dao/cache_dao.dart';
+import 'package:Pulp/services/db/dao/plugin_storage_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/services/plugin/plugin_event_bus.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/services/plugin/plugin_storage_service.dart';
+import 'package:Pulp/plugins/services/plugin_repository_service.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
 
 /// Service locator — static singleton registry.
 ///

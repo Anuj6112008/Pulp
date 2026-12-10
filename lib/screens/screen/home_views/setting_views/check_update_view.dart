@@ -1,8 +1,8 @@
-import 'package:Bloomee/services/bloomee_updater_tools.dart';
+import 'package:Pulp/services/pulp_updater_tools.dart';
 import 'package:flutter/material.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/utils/url_launcher.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/utils/url_launcher.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
 
 class CheckUpdateView extends StatelessWidget {
@@ -42,10 +42,14 @@ class CheckUpdateView extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.all(5.0),
                       child: FilledButton(
-                        onPressed: () {
-                          launch_Url(Uri.parse(
-                              "https://github.com/HemantKArya/BloomeeTunes/releases"));
-                        },
+                        // Only shown once a release repo is configured in
+                        // `kPulpGitHubRepo` (pulp_updater_tools.dart).
+                        onPressed: kPulpGitHubRepo.isEmpty
+                            ? null
+                            : () {
+                                launch_Url(Uri.parse(
+                                    "https://github.com/$kPulpGitHubRepo/releases"));
+                              },
                         child: SizedBox(
                           // width: 150,
                           child: Row(
@@ -115,7 +119,7 @@ class CheckUpdateView extends StatelessWidget {
                       child: FilledButton(
                         onPressed: () {
                           launch_Url(
-                              Uri.parse("https://bloomee.sourceforge.io/"));
+                              Uri.parse("https://pulp.sourceforge.io/"));
                         },
                         child: SizedBox(
                           width: 150,

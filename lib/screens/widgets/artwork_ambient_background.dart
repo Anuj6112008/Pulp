@@ -1,4 +1,4 @@
-import 'package:Bloomee/screens/widgets/ambient_artwork_texture.dart';
+import 'package:Pulp/screens/widgets/ambient_artwork_texture.dart';
 import 'package:flutter/material.dart';
 
 /// A single, non-interactive artwork layer behind player and lyrics views.

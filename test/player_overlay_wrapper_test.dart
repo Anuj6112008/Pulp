@@ -1,9 +1,9 @@
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/mini_player/mini_player_cubit.dart';
-import 'package:Bloomee/blocs/player_overlay/player_overlay_cubit.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/screen/player_screen.dart';
-import 'package:Bloomee/screens/widgets/player_overlay_wrapper.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/mini_player/mini_player_cubit.dart';
+import 'package:Pulp/blocs/player_overlay/player_overlay_cubit.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/screen/player_screen.dart';
+import 'package:Pulp/screens/widgets/player_overlay_wrapper.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,7 +25,7 @@ void main() {
     final player = TestMusicPlayer();
     // No palette/network work is needed for these lifecycle tests.
     player.mediaItem.add(player.mediaItem.value!.copyWith(artUri: null));
-    final playerCubit = BloomeePlayerCubit(player);
+    final playerCubit = PulpPlayerCubit(player);
     final progress =
         BehaviorSubject<ProgressBarStreams>.seeded(ProgressBarStreams(
       position: Duration.zero,
@@ -133,7 +133,7 @@ void main() {
     final preparedState = tester.state(hidden);
     final progress = tester
         .element(find.byType(PlayerOverlayWrapper))
-        .read<BloomeePlayerCubit>()
+        .read<PulpPlayerCubit>()
         .progressStreams as BehaviorSubject<ProgressBarStreams>;
     expect(progress.hasListener, isFalse);
     overlay.showPlayer();

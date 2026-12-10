@@ -7,9 +7,9 @@
 
 namespace {
 
-constexpr wchar_t kWindowTitle[] = L"Bloomee";
+constexpr wchar_t kWindowTitle[] = L"Pulp";
 constexpr wchar_t kWindowClass[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
-constexpr wchar_t kInstanceMutex[] = L"Local\\BloomeeX.BloomeeTunes";
+constexpr wchar_t kInstanceMutex[] = L"Local\\PulpX.PulpTunes";
 
 // Native menus (tray menu, system menu) follow the app's dark theme instead
 // of the classic light style. uxtheme exports these by ordinal only; they

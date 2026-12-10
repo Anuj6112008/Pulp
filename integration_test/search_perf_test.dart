@@ -13,10 +13,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
-import 'package:Bloomee/main.dart' as app;
-import 'package:Bloomee/plugins/blocs/plugin/plugin_bloc.dart';
-import 'package:Bloomee/routes/app_router.dart';
-import 'package:Bloomee/screens/screen/search_screen.dart';
+import 'package:Pulp/main.dart' as app;
+import 'package:Pulp/plugins/blocs/plugin/plugin_bloc.dart';
+import 'package:Pulp/routes/app_router.dart';
+import 'package:Pulp/screens/screen/search_screen.dart';
 
 const _outDir = String.fromEnvironment('PERF_OUT');
 const _profileWidgets = bool.fromEnvironment('PERF_WIDGETS');

@@ -1,21 +1,21 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:Bloomee/core/constants/route_paths.dart';
-import 'package:Bloomee/plugins/blocs/import/content_import_cubit.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_bloc.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_state.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/screens/widgets/backup_import_flow.dart';
-import 'package:Bloomee/services/m3u_processor.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/core/constants/route_paths.dart';
+import 'package:Pulp/plugins/blocs/import/content_import_cubit.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_bloc.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_state.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/screens/widgets/backup_import_flow.dart';
+import 'package:Pulp/services/m3u_processor.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:icons_plus/icons_plus.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 
 class ImportMediaFromPlatformsView extends StatefulWidget {
   const ImportMediaFromPlatformsView({super.key});
@@ -76,9 +76,9 @@ class _ImportMediaFromPlatformsViewState
                   ),
                   const SizedBox(height: 8),
                   _ImportFromBtn(
-                    btnName: AppLocalizations.of(context)!.importBloomeeFiles,
+                    btnName: AppLocalizations.of(context)!.importPulpFiles,
                     btnIcon: MingCute.file_import_fill,
-                    onClickFunc: () => _importBloomeeFile(context),
+                    onClickFunc: () => _importPulpFile(context),
                   ),
                   const SizedBox(height: 10),
                   _ImportFromBtn(
@@ -129,9 +129,9 @@ class _ImportMediaFromPlatformsViewState
     );
   }
 
-  // ─── Import Bloomee JSON/BLM files ────────────────────────────────────────
+  // ─── Import Pulp JSON/BLM files ────────────────────────────────────────
 
-  void _importBloomeeFile(BuildContext context) {
+  void _importPulpFile(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(

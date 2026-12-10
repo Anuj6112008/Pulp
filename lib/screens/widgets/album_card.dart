@@ -1,8 +1,9 @@
-﻿import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/screens/screen/common_views/album_view.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/screens/widgets/media_metadata_links.dart';
-import 'package:Bloomee/utils/load_image.dart';
+﻿import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/screens/screen/common_views/album_view.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/screens/widgets/media_metadata_links.dart';
+import 'package:Pulp/screens/widgets/press_scale.dart';
+import 'package:Pulp/utils/load_image.dart';
 import 'package:flutter/material.dart';
 import 'package:icons_plus/icons_plus.dart';
 
@@ -44,7 +45,8 @@ class _AlbumCardState extends State<AlbumCard> {
             ),
           );
         },
-        child: MouseRegion(
+        child: PressScale(
+          child: MouseRegion(
           onEnter: (_) => setState(() => _isHovering = true),
           onExit: (_) => setState(() => _isHovering = false),
           child: Column(
@@ -155,6 +157,7 @@ class _AlbumCardState extends State<AlbumCard> {
                 ),
               ),
             ],
+          ),
           ),
         ),
       ),

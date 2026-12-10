@@ -1,6 +1,6 @@
-﻿import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/services/db/global_db.dart';
-import 'package:Bloomee/services/db/mappers/media_item_mapper.dart';
+﻿import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/services/db/global_db.dart';
+import 'package:Pulp/services/db/mappers/media_item_mapper.dart';
 
 /// Higher-level collection mappers: compose [ArtistSummary], [AlbumSummary],
 /// [PlaylistSummary] <-> [PlaylistDB].

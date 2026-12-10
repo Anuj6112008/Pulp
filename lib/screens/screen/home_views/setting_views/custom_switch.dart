@@ -1,23 +1,23 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
-class BloomeeSwitch extends StatefulWidget {
+class PulpSwitch extends StatefulWidget {
   final bool value;
   final VoidCallback onChanged;
 
-  const BloomeeSwitch({
+  const PulpSwitch({
     super.key,
     required this.value,
     required this.onChanged,
   });
 
   @override
-  State<BloomeeSwitch> createState() => _BloomeeSwitchState();
+  State<PulpSwitch> createState() => _PulpSwitchState();
 }
 
-class _BloomeeSwitchState extends State<BloomeeSwitch> {
+class _PulpSwitchState extends State<PulpSwitch> {
   late bool _localValue;
 
   @override
@@ -27,7 +27,7 @@ class _BloomeeSwitchState extends State<BloomeeSwitch> {
   }
 
   @override
-  void didUpdateWidget(covariant BloomeeSwitch oldWidget) {
+  void didUpdateWidget(covariant PulpSwitch oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Sync with external state when the parent rebuilds with a new value.
     if (oldWidget.value != widget.value) {

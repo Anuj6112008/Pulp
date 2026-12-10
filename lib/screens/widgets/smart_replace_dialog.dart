@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/screens/widgets/bloomee_ui_kit/bloomee_dialog.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/services/meta_resolver/smart_track_replacement_service.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/screens/widgets/pulp_ui_kit/pulp_dialog.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/services/meta_resolver/smart_track_replacement_service.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
 
 Future<void> showSmartReplaceDialog(BuildContext context, Track track) {
@@ -37,19 +37,19 @@ class _SmartReplaceDialogState extends State<_SmartReplaceDialog> {
   void initState() {
     super.initState();
     _service =
-        context.read<BloomeePlayerCubit>().bloomeePlayer.smartReplacement;
+        context.read<PulpPlayerCubit>().pulpPlayer.smartReplacement;
     _future = _service.searchCandidates(widget.track);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return BloomeeDialogSurface(
+    return PulpDialogSurface(
       title: l10n.smartReplaceTitle,
       subtitle: l10n.smartReplaceSubtitle(widget.track.title),
       icon: MingCute.transfer_4_line,
       actions: [
-        BloomeeDialogAction.text(l10n.smartReplaceClose),
+        PulpDialogAction.text(l10n.smartReplaceClose),
       ],
       body: FutureBuilder<List<SmartTrackReplacementCandidate>>(
         future: _future,
@@ -102,7 +102,7 @@ class _SmartReplaceDialogState extends State<_SmartReplaceDialog> {
                 final thumbUrl = candidate.track.thumbnail.urlLow ??
                     candidate.track.thumbnail.url;
 
-                return BloomeeDialogTile(
+                return PulpDialogTile(
                   title: candidate.track.title,
                   subtitle: artistNames.isEmpty
                       ? candidate.pluginName
@@ -116,7 +116,7 @@ class _SmartReplaceDialogState extends State<_SmartReplaceDialog> {
                       if (index == 0)
                         Padding(
                           padding: const EdgeInsets.only(right: 8),
-                          child: BloomeeDialogBadge(l10n.smartReplaceBestMatch),
+                          child: PulpDialogBadge(l10n.smartReplaceBestMatch),
                         ),
                       isApplying
                           ? const SizedBox(
@@ -127,7 +127,7 @@ class _SmartReplaceDialogState extends State<_SmartReplaceDialog> {
                                 color: Default_Theme.accentColor2,
                               ),
                             )
-                          : BloomeeDialogBadge(
+                          : PulpDialogBadge(
                               '${(candidate.confidence * 100).round()}%'),
                     ],
                   ),
@@ -145,7 +145,7 @@ class _SmartReplaceDialogState extends State<_SmartReplaceDialog> {
   ) async {
     final l10n = AppLocalizations.of(context)!;
     setState(() => _applyingTrackId = candidate.track.id);
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
 
     try {
       // Open playlist screens update from SmartTrackReplacementService.applied.

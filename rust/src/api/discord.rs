@@ -33,7 +33,7 @@ impl DiscordActivityKind {
 /// Which field Discord shows in the member list / status line.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DiscordStatusDisplay {
-    /// The app name, e.g. "Listening to Bloomee".
+    /// The app name, e.g. "Listening to Pulp".
     AppName,
     /// The `state` field (artist).
     State,

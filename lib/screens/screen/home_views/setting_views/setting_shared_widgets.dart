@@ -1,5 +1,5 @@
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/custom_switch.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/custom_switch.dart';
 import 'package:flutter/material.dart';
 
 class SettingSectionHeader extends StatelessWidget {
@@ -159,7 +159,7 @@ class _SettingToggleTileState extends State<SettingToggleTile> {
             ),
           ),
           const SizedBox(width: 12),
-          BloomeeSwitch(
+          PulpSwitch(
             value: _currentValue,
             onChanged: () {
               final newValue = !_currentValue;

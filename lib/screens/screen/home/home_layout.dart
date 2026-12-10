@@ -1,6 +1,7 @@
 import 'dart:io';
 
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/screens/widgets/scroll_reveal.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -37,6 +38,9 @@ class HomeMetrics {
 }
 
 /// Section title in the original style: pink, bold, left aligned.
+///
+/// Wrapped in [ScrollReveal] so each section lifts in as it scrolls into
+/// view, giving the home feed a soft, layered feel.
 class HomeSectionTitle extends StatelessWidget {
   final String title;
   const HomeSectionTitle(this.title, {super.key});
@@ -51,11 +55,13 @@ class HomeSectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(left: 20, top: 5),
-        child: Text(
-          title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: style,
+        child: ScrollReveal(
+          child: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: style,
+          ),
         ),
       );
 }

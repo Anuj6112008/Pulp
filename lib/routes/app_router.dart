@@ -1,18 +1,19 @@
-import 'package:Bloomee/core/constants/route_paths.dart';
-import 'package:Bloomee/screens/widgets/global_footer.dart';
+import 'package:Pulp/core/constants/route_paths.dart';
+import 'package:Pulp/routes/pulp_transitions.dart';
+import 'package:Pulp/screens/widgets/global_footer.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:Bloomee/routes/shell_branch_container.dart';
-import 'package:Bloomee/screens/screen/common_views/add_to_playlist_screen.dart';
-import 'package:Bloomee/screens/screen/explore_screen.dart';
-import 'package:Bloomee/screens/screen/library_screen.dart';
-import 'package:Bloomee/screens/screen/library_views/import_media_view.dart';
-import 'package:Bloomee/screens/screen/library_views/import_process_screen.dart';
-import 'package:Bloomee/screens/screen/library_views/playlist_screen.dart';
-import 'package:Bloomee/screens/screen/offline_screen.dart';
-import 'package:Bloomee/screens/screen/local_music_screen.dart';
-import 'package:Bloomee/screens/screen/search_screen.dart';
-import 'package:Bloomee/screens/screen/chart/chart_view.dart';
+import 'package:Pulp/routes/shell_branch_container.dart';
+import 'package:Pulp/screens/screen/common_views/add_to_playlist_screen.dart';
+import 'package:Pulp/screens/screen/explore_screen.dart';
+import 'package:Pulp/screens/screen/library_screen.dart';
+import 'package:Pulp/screens/screen/library_views/import_media_view.dart';
+import 'package:Pulp/screens/screen/library_views/import_process_screen.dart';
+import 'package:Pulp/screens/screen/library_views/playlist_screen.dart';
+import 'package:Pulp/screens/screen/offline_screen.dart';
+import 'package:Pulp/screens/screen/local_music_screen.dart';
+import 'package:Pulp/screens/screen/search_screen.dart';
+import 'package:Pulp/screens/screen/chart/chart_view.dart';
 
 /// Canonical app router configuration.
 ///
@@ -29,7 +30,10 @@ class AppRouter {
         path: '/AddToPlaylist',
         parentNavigatorKey: globalRouterKey,
         name: RoutePaths.addToPlaylistScreen,
-        builder: (context, state) => const AddToPlaylistScreen(),
+        pageBuilder: (context, state) => PulpTransitions.fadeSlideUp(
+          key: state.pageKey,
+          child: const AddToPlaylistScreen(),
+        ),
       ),
       StatefulShellRoute(
           builder: (context, state, navigationShell) =>
@@ -49,12 +53,15 @@ class AppRouter {
                     GoRoute(
                         name: RoutePaths.chartScreen,
                         path: 'ChartScreen',
-                        builder: (context, state) {
+                        pageBuilder: (context, state) {
                           final qp = state.uri.queryParameters;
-                          return ChartScreen(
-                            pluginId: qp['pluginId'] ?? '',
-                            chartId: qp['chartId'] ?? '',
-                            chartTitle: qp['chartTitle'] ?? 'Chart',
+                          return PulpTransitions.fadeSlideUp(
+                            key: state.pageKey,
+                            child: ChartScreen(
+                              pluginId: qp['pluginId'] ?? '',
+                              chartId: qp['chartId'] ?? '',
+                              chartTitle: qp['chartTitle'] ?? 'Chart',
+                            ),
                           );
                         }),
                   ])
@@ -68,25 +75,34 @@ class AppRouter {
                     GoRoute(
                       path: RoutePaths.importMediaFromPlatforms,
                       name: RoutePaths.importMediaFromPlatforms,
-                      builder: (context, state) =>
-                          const ImportMediaFromPlatformsView(),
+                      pageBuilder: (context, state) =>
+                          PulpTransitions.fadeSlideRight(
+                        key: state.pageKey,
+                        child: const ImportMediaFromPlatformsView(),
+                      ),
                     ),
                     GoRoute(
                       path: RoutePaths.importProcess,
                       name: RoutePaths.importProcess,
-                      builder: (context, state) {
+                      pageBuilder: (context, state) {
                         final pluginId =
                             state.uri.queryParameters['pluginId'] ?? '';
-                        return ImportProcessScreen(pluginId: pluginId);
+                        return PulpTransitions.fadeSlideRight(
+                          key: state.pageKey,
+                          child: ImportProcessScreen(pluginId: pluginId),
+                        );
                       },
                     ),
                     GoRoute(
                       name: RoutePaths.playlistView,
                       path: RoutePaths.playlistView,
-                      builder: (context, state) {
+                      pageBuilder: (context, state) {
                         final initialPlaylistName = state.extra as String?;
-                        return PlaylistView(
-                          initialPlaylistName: initialPlaylistName,
+                        return PulpTransitions.fadeSlideUp(
+                          key: state.pageKey,
+                          child: PlaylistView(
+                            initialPlaylistName: initialPlaylistName,
+                          ),
                         );
                       },
                     ),

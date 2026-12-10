@@ -3,17 +3,17 @@ import 'dart:developer';
 import 'dart:io';
 import 'dart:convert';
 
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/services/db/global_db.dart';
-import 'package:Bloomee/services/db/dao/cache_dao.dart';
-import 'package:Bloomee/services/db/dao/history_dao.dart';
-import 'package:Bloomee/services/db/dao/playlist_dao.dart';
-import 'package:Bloomee/services/db/dao/search_history_dao.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/db/dao/track_dao.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/services/db/global_db.dart';
+import 'package:Pulp/services/db/dao/cache_dao.dart';
+import 'package:Pulp/services/db/dao/history_dao.dart';
+import 'package:Pulp/services/db/dao/playlist_dao.dart';
+import 'package:Pulp/services/db/dao/search_history_dao.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/db/dao/track_dao.dart';
 import 'package:isar_community/isar.dart';
 import 'package:path/path.dart' as p;
-import 'package:Bloomee/services/db/database_schemas.dart';
+import 'package:Pulp/services/db/database_schemas.dart';
 
 /// Owns the canonical database. Imports never replace or close this instance.
 class DBProvider {

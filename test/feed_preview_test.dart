@@ -8,14 +8,14 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:Bloomee/blocs/notification/notification_cubit.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/screen/home_views/notification_view.dart';
-import 'package:Bloomee/screens/widgets/feed_card.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/feed/feed_item.dart';
-import 'package:Bloomee/services/feed/feed_service.dart';
+import 'package:Pulp/blocs/notification/notification_cubit.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/screen/home_views/notification_view.dart';
+import 'package:Pulp/screens/widgets/feed_card.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/feed/feed_item.dart';
+import 'package:Pulp/services/feed/feed_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -58,13 +58,13 @@ const _gallery = {
     {
       'id': 'form',
       'kind': 'form',
-      'title': 'Join the Bloomee 4 beta',
+      'title': 'Join the Pulp 4 beta',
       'body': 'Try new features early and tell us what you think.',
       'action': {'label': 'Sign up', 'url': 'https://example.com'},
     },
     {
       'id': 'news',
-      'title': 'Bloomee is on the Microsoft Store',
+      'title': 'Pulp is on the Microsoft Store',
       'body': 'Automatic updates and a cleaner install.',
       'action': {'url': 'https://example.com'},
     },

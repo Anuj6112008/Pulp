@@ -1,4 +1,4 @@
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// An open failure must be visible without silently replacing or clearing data.

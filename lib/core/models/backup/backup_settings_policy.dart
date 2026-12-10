@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:Bloomee/core/constants/setting_keys.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
 
 /// Explicit allowlist: device paths, credentials, plugin storage, queue state,
 /// repository URLs and startup flags must never travel in a portable backup.

@@ -1,13 +1,13 @@
-import 'package:Bloomee/l10n/equalizer_labels.dart';
+import 'package:Pulp/l10n/equalizer_labels.dart';
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/setting_shared_widgets.dart';
-import 'package:Bloomee/screens/screen/player_views/equalizer_view.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/setting_shared_widgets.dart';
+import 'package:Pulp/screens/screen/player_views/equalizer_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
 
 class PlayerSettings extends StatelessWidget {
@@ -110,8 +110,8 @@ class PlayerSettings extends StatelessWidget {
                     onChanged: (v) {
                       context.read<SettingsCubit>().setCrossfadeDuration(v);
                       context
-                          .read<BloomeePlayerCubit>()
-                          .bloomeePlayer
+                          .read<PulpPlayerCubit>()
+                          .pulpPlayer
                           .setCrossfadeDuration(Duration(seconds: v));
                     },
                   ),

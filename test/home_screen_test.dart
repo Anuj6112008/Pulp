@@ -1,7 +1,7 @@
-import 'package:Bloomee/screens/screen/home/chart_carousel.dart';
-import 'package:Bloomee/screens/screen/home/home_layout.dart';
-import 'package:Bloomee/screens/screen/home/media_shelf.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/screens/screen/home/chart_carousel.dart';
+import 'package:Pulp/screens/screen/home/home_layout.dart';
+import 'package:Pulp/screens/screen/home/media_shelf.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,11 +1,11 @@
 ﻿import 'dart:developer';
 
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/models/media_playlist_model.dart';
-import 'package:Bloomee/services/db/global_db.dart';
-import 'package:Bloomee/services/db/mappers/collection_mapper.dart';
-import 'package:Bloomee/services/db/mappers/media_item_mapper.dart';
-import 'package:Bloomee/services/db/mappers/playlist_mapper.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/models/media_playlist_model.dart';
+import 'package:Pulp/services/db/global_db.dart';
+import 'package:Pulp/services/db/mappers/collection_mapper.dart';
+import 'package:Pulp/services/db/mappers/media_item_mapper.dart';
+import 'package:Pulp/services/db/mappers/playlist_mapper.dart';
 import 'package:isar_community/isar.dart';
 
 /// DAO for the user's saved library: artists, albums, and remote playlists.

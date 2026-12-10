@@ -1,14 +1,14 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:async';
 
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/models/media_playlist_model.dart';
-import 'package:Bloomee/services/db/dao/playlist_dao.dart';
-import 'package:Bloomee/services/meta_resolver/smart_track_replacement_service.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/models/media_playlist_model.dart';
+import 'package:Pulp/services/db/dao/playlist_dao.dart';
+import 'package:Pulp/services/meta_resolver/smart_track_replacement_service.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:palette_generator/palette_generator.dart';
-import 'package:Bloomee/utils/pallete_generator.dart';
+import 'package:Pulp/utils/pallete_generator.dart';
 
 part 'current_playlist_state.dart';
 

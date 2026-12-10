@@ -2,17 +2,17 @@ import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:Bloomee/core/di/service_locator.dart';
-import 'package:Bloomee/core/events/global_event_bus.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/plugins/blocs/chart/chart_event.dart';
-import 'package:Bloomee/plugins/blocs/chart/chart_state.dart';
-import 'package:Bloomee/plugins/errors/plugin_exceptions.dart';
-import 'package:Bloomee/plugins/utils/media_id.dart';
-import 'package:Bloomee/services/cache/plugin_cache_repository.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/services/plugin_cache_codec.dart';
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/core/di/service_locator.dart';
+import 'package:Pulp/core/events/global_event_bus.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/plugins/blocs/chart/chart_event.dart';
+import 'package:Pulp/plugins/blocs/chart/chart_state.dart';
+import 'package:Pulp/plugins/errors/plugin_exceptions.dart';
+import 'package:Pulp/plugins/utils/media_id.dart';
+import 'package:Pulp/services/cache/plugin_cache_repository.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/services/plugin_cache_codec.dart';
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
 
 /// Manages chart data: listing available charts and loading chart details.
 ///

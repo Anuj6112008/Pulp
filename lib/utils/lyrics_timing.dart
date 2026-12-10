@@ -1,4 +1,4 @@
-import 'package:Bloomee/core/models/lyrics_models.dart';
+import 'package:Pulp/core/models/lyrics_models.dart';
 
 /// Last line that has actually started, including duplicate timestamps.
 /// Before the first timestamp there is deliberately no active lyric.

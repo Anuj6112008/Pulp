@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:Bloomee/core/utils/legacy_media_id_mapper.dart';
+import 'package:Pulp/core/utils/legacy_media_id_mapper.dart';
 import 'backup_settings_policy.dart';
 
 enum BackupImportMode { newCopy, merge, replace }
@@ -21,7 +21,7 @@ class BackupSelection {
 
 /// Versioned, storage-independent interchange document. No Isar row IDs or links.
 class BackupDocument {
-  static const format = 'bloomee';
+  static const format = 'pulp';
   static const version = 1;
   static const maxBytes = 32 * 1024 * 1024;
   static const maxRecords = 100000;
@@ -302,7 +302,7 @@ class BackupDocument {
       playlist('Imported')['entries'] = [track(input)];
     } else {
       throw const FormatException(
-          'This JSON is not a Bloomee backup, playlist, or track.');
+          'This JSON is not a Pulp backup, playlist, or track.');
     }
     // Device-managed collections are never recreated using foreign device paths.
     playlists.removeWhere((name, _) =>

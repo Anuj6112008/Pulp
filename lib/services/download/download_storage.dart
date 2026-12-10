@@ -10,7 +10,7 @@ import 'package:path_provider/path_provider.dart';
 /// The destination journal lives beside the staged file so recovery does not
 /// depend on the current folder setting or on an in-memory task map.
 class DownloadStorage {
-  static const channel = MethodChannel('ls.bloomee/download_storage');
+  static const channel = MethodChannel('com.pulp/download_storage');
   static bool isDocument(String path) => path.startsWith('content://');
 
   static Uri mediaUri(String directory, String name) => isDocument(directory)

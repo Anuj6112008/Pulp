@@ -2,23 +2,23 @@ import 'dart:io';
 import 'dart:convert';
 import 'dart:async';
 
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/core/models/backup/backup_document.dart';
-import 'package:Bloomee/repository/backup/backup_repository.dart';
-import 'package:Bloomee/services/db/dao/backup_dao.dart';
-import 'package:Bloomee/services/db/dao/history_dao.dart';
-import 'package:Bloomee/services/db/dao/playlist_dao.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/db/dao/track_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/services/db/global_db.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/core/models/backup/backup_document.dart';
+import 'package:Pulp/repository/backup/backup_repository.dart';
+import 'package:Pulp/services/db/dao/backup_dao.dart';
+import 'package:Pulp/services/db/dao/history_dao.dart';
+import 'package:Pulp/services/db/dao/playlist_dao.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/db/dao/track_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/services/db/global_db.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
 import 'package:path/path.dart' as p;
-import 'package:Bloomee/blocs/current_playlist/cubit/current_playlist_cubit.dart';
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/repository/bloomee/settings_repository.dart';
+import 'package:Pulp/blocs/current_playlist/cubit/current_playlist_cubit.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/repository/pulp/settings_repository.dart';
 import 'package:flutter/services.dart';
 import 'support/isar_test_support.dart';
 
@@ -62,7 +62,7 @@ void main() {
 
   setUpAll(initializeTestIsar);
   setUp(() async {
-    root = await Directory.systemTemp.createTemp('bloomee_backup_test_');
+    root = await Directory.systemTemp.createTemp('pulp_backup_test_');
     isar = await Isar.open(DBProvider.schemas,
         directory: root.path, name: 'test', inspector: false);
     tracks = TrackDAO(Future.value(isar));
@@ -154,7 +154,7 @@ void main() {
   test('conflict rolls back all earlier writes in the same import', () async {
     await playlists.ensurePlaylist('Conflict', type: PlaylistTypeDB.album);
     final document = BackupDocument.fromMap({
-      'format': 'bloomee',
+      'format': 'pulp',
       'schemaVersion': 1,
       'kind': 'backup',
       'tracks': [
@@ -271,7 +271,7 @@ void main() {
     await settings.putSettingStr(SettingKeys.downPathSetting, 'this-device');
     await settings.putSettingStr(SettingKeys.eqPreset, 'Rock');
     final document = BackupDocument.fromMap({
-      'format': 'bloomee',
+      'format': 'pulp',
       'schemaVersion': 1,
       'kind': 'backup',
       'tracks': [],
@@ -296,7 +296,7 @@ void main() {
   test('history-only selection does not insert unselected library tracks',
       () async {
     final document = BackupDocument.fromMap({
-      'format': 'bloomee',
+      'format': 'pulp',
       'schemaVersion': 1,
       'kind': 'backup',
       'tracks': [
@@ -378,7 +378,7 @@ void main() {
   test('canonical open ignores other named instances and old fallback files',
       () async {
     await seed();
-    await isar.copyToFile(p.join(root.path, 'bloomee_backup_dbv3.isar'));
+    await isar.copyToFile(p.join(root.path, 'pulp_backup_dbv3.isar'));
     final opened = await DBProvider.init(
         appSupportPath: root.path, appDocumentsPath: root.path);
     try {
@@ -471,7 +471,7 @@ void main() {
   test('history merge preserves repeated events at an identical timestamp',
       () async {
     final document = BackupDocument.fromMap({
-      'format': 'bloomee',
+      'format': 'pulp',
       'schemaVersion': 1,
       'kind': 'backup',
       'tracks': [
@@ -493,7 +493,7 @@ void main() {
     final id = await playlists.ensurePlaylist('Mix');
     await playlists.addTrackToPlaylist(id, song('one'));
     final document = BackupDocument.fromMap({
-      'format': 'bloomee',
+      'format': 'pulp',
       'schemaVersion': 1,
       'kind': 'playlist',
       'tracks': [

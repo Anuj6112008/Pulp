@@ -4,17 +4,17 @@ import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/plugins/errors/plugin_exceptions.dart';
-import 'package:Bloomee/plugins/models/plugin_repository.dart';
-import 'package:Bloomee/plugins/utils/plugin_constants.dart';
-import 'package:Bloomee/plugins/services/plugin_repository_service.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/plugin/plugin_load_state_service.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/src/rust/api/plugin/plugin_info.dart';
-import 'package:Bloomee/src/rust/api/plugin/types.dart';
-import 'package:Bloomee/utils/country_info.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/plugins/errors/plugin_exceptions.dart';
+import 'package:Pulp/plugins/models/plugin_repository.dart';
+import 'package:Pulp/plugins/utils/plugin_constants.dart';
+import 'package:Pulp/plugins/services/plugin_repository_service.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/plugin/plugin_load_state_service.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/src/rust/api/plugin/plugin_info.dart';
+import 'package:Pulp/src/rust/api/plugin/types.dart';
+import 'package:Pulp/utils/country_info.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
@@ -58,7 +58,7 @@ class PluginBootstrapProgress {
 
 class PluginBootstrapService {
   static const String hostedRepositoriesUrl =
-      'https://hemantkarya.github.io/BloomeeTunes/repositories.json';
+      'https://raw.githubusercontent.com/Anuj6112008/Pulp/main/site/repositories.json';
 
   static const int maxRetries = 3;
 

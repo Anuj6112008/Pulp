@@ -1,7 +1,7 @@
-import 'package:Bloomee/core/adapters/track_adapter.dart';
-import 'package:Bloomee/core/models/exported.dart' hide MediaItem;
-import 'package:Bloomee/services/bloomee_player.dart';
-import 'package:Bloomee/services/player/player_engine.dart';
+import 'package:Pulp/core/adapters/track_adapter.dart';
+import 'package:Pulp/core/models/exported.dart' hide MediaItem;
+import 'package:Pulp/services/pulp_player.dart';
+import 'package:Pulp/services/player/player_engine.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -29,7 +29,7 @@ class TestPlayerEngine implements PlayerEngine {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-class TestMusicPlayer implements BloomeeMusicPlayer {
+class TestMusicPlayer implements PulpMusicPlayer {
   @override
   PlayerEngine engine = TestPlayerEngine();
   Duration? lastSeek;

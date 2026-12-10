@@ -1,5 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:Bloomee/core/models/exported.dart';
+import 'package:Pulp/core/models/exported.dart';
 import 'package:equatable/equatable.dart';
 
 enum PlaylistType { userPlaylist, album, artist, remotePlaylist }

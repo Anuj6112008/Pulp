@@ -4,7 +4,7 @@ import 'dart:ui' show Rect;
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:Bloomee/core/models/backup/backup_document.dart';
+import 'package:Pulp/core/models/backup/backup_document.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -26,7 +26,7 @@ class BackupFiles {
       throw const FormatException('Selected file is too large.');
     }
     final dir = await Directory((await getTemporaryDirectory()).path)
-        .createTemp('bloomee_import_');
+        .createTemp('pulp_import_');
     final target = File(p.join(dir.path, safeName(picked.name)));
     _ownedStaging.add(dir.path);
     try {
@@ -73,7 +73,7 @@ class BackupFiles {
         return destination;
       }
       final pending = File(
-          '$destination.bloomee_${DateTime.now().microsecondsSinceEpoch}_${Random.secure().nextInt(1 << 32)}.partial');
+          '$destination.pulp_${DateTime.now().microsecondsSinceEpoch}_${Random.secure().nextInt(1 << 32)}.partial');
       try {
         await file.copy(pending.path);
         final handle = await pending.open(mode: FileMode.append);
@@ -93,7 +93,7 @@ class BackupFiles {
   Future<void> share(String source, {Rect? origin}) async {
     await SharePlus.instance.share(ShareParams(
       files: [XFile(source, mimeType: 'application/json')],
-      subject: 'Bloomee backup',
+      subject: 'Pulp backup',
       sharePositionOrigin: origin,
     ));
   }
@@ -115,7 +115,7 @@ class BackupFiles {
       return '$prefix$extension';
     }
     return cleaned.isEmpty || cleaned == '.' || cleaned == '..'
-        ? 'bloomee.json'
+        ? 'pulp.json'
         : cleaned;
   }
 
@@ -132,7 +132,7 @@ class BackupFiles {
     final dir = File(path).parent;
     final root = (await getTemporaryDirectory()).path;
     if (p.isWithin(root, dir.path) &&
-        p.basename(dir.path).startsWith('bloomee_import_') &&
+        p.basename(dir.path).startsWith('pulp_import_') &&
         await File(p.join(dir.path, '.pending')).exists()) {
       return p.basename(dir.path);
     }
@@ -143,7 +143,7 @@ class BackupFiles {
     final root = p.normalize((await getTemporaryDirectory()).path);
     final dir = File(path).parent;
     if (p.isWithin(root, dir.path) &&
-        p.basename(dir.path).startsWith('bloomee_import_') &&
+        p.basename(dir.path).startsWith('pulp_import_') &&
         (_ownedStaging.remove(dir.path) ||
             await File(p.join(dir.path, '.pending')).exists())) {
       if (await dir.exists()) await dir.delete(recursive: true);

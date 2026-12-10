@@ -1,4 +1,4 @@
-import 'package:Bloomee/services/db/global_db.dart';
+import 'package:Pulp/services/db/global_db.dart';
 import 'package:isar_community/isar.dart';
 
 /// Shared by the live connection and short-lived backup worker connections.

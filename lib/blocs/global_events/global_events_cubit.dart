@@ -1,8 +1,8 @@
 import 'dart:developer';
 
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/services/bloomee_updater_tools.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/services/pulp_updater_tools.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -45,7 +45,7 @@ class GlobalEventsCubit extends Cubit<GlobalEventsState> {
     emit(UpdateAvailable(
       newVersion: updates['newVer'],
       newBuild: updates['newBuild'],
-      downloadUrl: "https://bloomee.sourceforge.io/",
+      downloadUrl: "https://pulp.sourceforge.io/",
     ));
   }
 

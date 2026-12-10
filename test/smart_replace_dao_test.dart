@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:Bloomee/services/db/dao/playlist_dao.dart';
-import 'package:Bloomee/services/db/dao/track_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/services/db/dao/playlist_dao.dart';
+import 'package:Pulp/services/db/dao/track_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
 
@@ -23,7 +23,7 @@ void main() {
 
   setUpAll(initializeTestIsar);
   setUp(() async {
-    root = await Directory.systemTemp.createTemp('bloomee_smart_replace_');
+    root = await Directory.systemTemp.createTemp('pulp_smart_replace_');
     database = await Isar.open(DBProvider.schemas,
         directory: root.path, name: 'test', inspector: false);
     final db = Future.value(database);

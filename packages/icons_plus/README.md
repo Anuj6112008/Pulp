@@ -1,6 +1,6 @@
 # icons_plus (Vendored)
 
-A vendored, patched copy of the `icons_plus` package for BloomeeTune.
+A vendored, patched copy of the `icons_plus` package for PulpTune.
 
 ## Reason for Inclusion
 

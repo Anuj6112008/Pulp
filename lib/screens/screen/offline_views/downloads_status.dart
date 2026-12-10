@@ -1,7 +1,7 @@
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/widgets/sign_board_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
 import 'package:icons_plus/icons_plus.dart';
 
 class DownloadsView extends StatelessWidget {

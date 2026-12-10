@@ -1,10 +1,10 @@
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/setting_shared_widgets.dart';
-import 'package:Bloomee/services/discord_service.dart';
-import 'package:Bloomee/src/rust/api/discord.dart';
-import 'package:Bloomee/utils/load_image.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/setting_shared_widgets.dart';
+import 'package:Pulp/services/discord_service.dart';
+import 'package:Pulp/src/rust/api/discord.dart';
+import 'package:Pulp/utils/load_image.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -498,8 +498,8 @@ class _PresencePreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final cubit = context.read<BloomeePlayerCubit>();
-    final player = cubit.bloomeePlayer;
+    final cubit = context.read<PulpPlayerCubit>();
+    final player = cubit.pulpPlayer;
     return StreamBuilder<MediaItem?>(
       stream: player.mediaItem,
       initialData: player.mediaItem.valueOrNull,
@@ -560,7 +560,7 @@ class _PresencePreview extends StatelessWidget {
                       ],
                       const SizedBox(height: 14),
                       const _PreviewButton(
-                          label: DiscordService.getBloomeeLabel),
+                          label: DiscordService.getPulpLabel),
                     ],
                   ),
           ),
@@ -664,7 +664,7 @@ class _PreviewArt extends StatelessWidget {
 }
 
 class _PreviewProgress extends StatelessWidget {
-  final BloomeePlayerCubit cubit;
+  final PulpPlayerCubit cubit;
   const _PreviewProgress({required this.cubit});
 
   static String _fmt(Duration d) {

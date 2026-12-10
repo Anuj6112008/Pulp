@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:Bloomee/services/db/dao/cache_dao.dart';
-import 'package:Bloomee/services/scrobble/lastfm_api.dart';
-import 'package:Bloomee/services/scrobble/scrobble_provider.dart';
-import 'package:Bloomee/services/scrobble/scrobble_queue.dart';
-import 'package:Bloomee/services/scrobble/scrobble_status.dart';
+import 'package:Pulp/services/db/dao/cache_dao.dart';
+import 'package:Pulp/services/scrobble/lastfm_api.dart';
+import 'package:Pulp/services/scrobble/scrobble_provider.dart';
+import 'package:Pulp/services/scrobble/scrobble_queue.dart';
+import 'package:Pulp/services/scrobble/scrobble_status.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
 

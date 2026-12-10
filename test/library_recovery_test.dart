@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:Bloomee/repository/backup/backup_repository.dart';
-import 'package:Bloomee/services/db/dao/backup_dao.dart';
-import 'package:Bloomee/services/db/dao/download_dao.dart';
-import 'package:Bloomee/services/db/dao/playlist_dao.dart';
-import 'package:Bloomee/services/db/dao/track_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/services/db/global_db.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart';
+import 'package:Pulp/repository/backup/backup_repository.dart';
+import 'package:Pulp/services/db/dao/backup_dao.dart';
+import 'package:Pulp/services/db/dao/download_dao.dart';
+import 'package:Pulp/services/db/dao/playlist_dao.dart';
+import 'package:Pulp/services/db/dao/track_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/services/db/global_db.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +42,7 @@ void main() {
   late TrackDAO tracks;
   setUpAll(initializeTestIsar);
   setUp(() async {
-    root = await Directory.systemTemp.createTemp('bloomee_recovery_test_');
+    root = await Directory.systemTemp.createTemp('pulp_recovery_test_');
     database = await Isar.open(DBProvider.schemas,
         directory: root.path, name: 'test', inspector: false);
     tracks = TrackDAO(Future.value(database));
@@ -77,7 +77,7 @@ void main() {
       await downloads.putDownload(
           fileName: '$id.m4a', filePath: root.path, track: song(id));
     }
-    final path = p.join(root.path, 'bloomee_backup_dbv3.isar');
+    final path = p.join(root.path, 'pulp_backup_dbv3.isar');
     await database.copyToFile(path);
     await database.writeTxn(() => database.clear());
     return File(path);
@@ -116,7 +116,7 @@ void main() {
     await File(p.join(destination.path, 'song.m4a')).writeAsString('audio');
     await downloads.putDownload(
         fileName: 'song.m4a',
-        filePath: '/data/user/0/ls.bloomee.musicplayer/files/Downloads',
+        filePath: '/data/user/0/com.pulp.music/files/Downloads',
         track: song('id'));
     expect(
         (await downloads.getDownloadRecord('id'))!.filePath, destination.path);
@@ -134,7 +134,7 @@ void main() {
     await File(p.join(root.path, 'root.m4a')).writeAsString('audio');
     expect(
         await resolver.resolve(
-            '/data/data/ls.bloomee.musicplayer/app_flutter', 'root.m4a'),
+            '/data/data/com.pulp.music/app_flutter', 'root.m4a'),
         p.join(root.path, 'root.m4a'));
     expect(
         await resolver.resolve(
@@ -242,7 +242,7 @@ void main() {
   });
 
   test('invalid source cannot mutate the live database', () async {
-    final source = await File(p.join(root.path, 'bloomee_backup_dbv3.isar'))
+    final source = await File(p.join(root.path, 'pulp_backup_dbv3.isar'))
         .writeAsString('not a database');
     await expectLater(
         repository.prepareLibraryRecovery(source.path), throwsA(anything));

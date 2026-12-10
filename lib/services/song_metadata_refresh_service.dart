@@ -1,11 +1,11 @@
-import 'package:Bloomee/core/di/service_locator.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/plugins/utils/media_id.dart';
-import 'package:Bloomee/services/bloomee_player.dart';
-import 'package:Bloomee/services/db/dao/track_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
-import 'package:Bloomee/src/rust/api/plugin/types.dart';
+import 'package:Pulp/core/di/service_locator.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/plugins/utils/media_id.dart';
+import 'package:Pulp/services/pulp_player.dart';
+import 'package:Pulp/services/db/dao/track_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/src/rust/api/plugin/types.dart';
 
 enum SongMetadataRefreshStatus {
   success,
@@ -28,7 +28,7 @@ class SongMetadataRefreshService {
 
   static Future<SongMetadataRefreshResult> refreshTrack(
     Track track, {
-    BloomeeMusicPlayer? player,
+    PulpMusicPlayer? player,
   }) async {
     final parts = tryParseMediaId(track.id);
     if (parts == null) {

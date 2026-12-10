@@ -2,18 +2,18 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/adapters/track_adapter.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/core/models/exported.dart' hide Lyrics;
-import 'package:Bloomee/core/models/lyrics_models.dart';
-import 'package:Bloomee/services/db/dao/lyrics_dao.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/meta_resolver/cross_plugin_resolver.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart' as plugin_models;
-import 'package:Bloomee/src/rust/api/plugin/types.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/adapters/track_adapter.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/core/models/exported.dart' hide Lyrics;
+import 'package:Pulp/core/models/lyrics_models.dart';
+import 'package:Pulp/services/db/dao/lyrics_dao.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/meta_resolver/cross_plugin_resolver.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart' as plugin_models;
+import 'package:Pulp/src/rust/api/plugin/types.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -30,7 +30,7 @@ class LyricsCubit extends Cubit<LyricsState> {
   int _requestSerial = 0;
 
   LyricsCubit(
-    BloomeePlayerCubit playerCubit, {
+    PulpPlayerCubit playerCubit, {
     required LyricsDAO lyricsDao,
     required SettingsDAO settingsDao,
     required PluginService pluginService,
@@ -44,7 +44,7 @@ class LyricsCubit extends Cubit<LyricsState> {
         ),
         super(LyricsInitial()) {
     _mediaItemSubscription =
-        playerCubit.bloomeePlayer.mediaItem.stream.listen((item) {
+        playerCubit.pulpPlayer.mediaItem.stream.listen((item) {
       if (item != null) {
         getLyrics(mediaItemToTrack(item));
       }

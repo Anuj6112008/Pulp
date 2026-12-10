@@ -18,7 +18,7 @@ String convertJsonToM3U(Map<String, dynamic> jsonData) {
     if (meta == null) {
       throw const FormatException("Missing '_meta' section in JSON.");
     }
-    final generatedBy = meta['generated_by']?.toString() ?? "Bloomee";
+    final generatedBy = meta['generated_by']?.toString() ?? "Pulp";
     final version = meta['version']?.toString() ?? "Unknown";
     final exportedAt = meta['exportedAt']?.toString() ?? "Unknown";
     final note = meta['note']?.toString() ?? "";
@@ -41,11 +41,11 @@ String convertJsonToM3U(Map<String, dynamic> jsonData) {
     buffer.writeln("#PLAYLIST: $playlistName");
     buffer.writeln();
 
-    // Custom Bloomee metadata (ignored by standard M3U players).
-    buffer.writeln("#BLOOMEE-GENERATED_BY: $generatedBy");
-    buffer.writeln("#BLOOMEE-VERSION: $version");
-    buffer.writeln("#BLOOMEE-EXPORTEDAT: $exportedAt");
-    buffer.writeln("#BLOOMEE-NOTE: $note");
+    // Custom Pulp metadata (ignored by standard M3U players).
+    buffer.writeln("#PULP-GENERATED_BY: $generatedBy");
+    buffer.writeln("#PULP-VERSION: $version");
+    buffer.writeln("#PULP-EXPORTEDAT: $exportedAt");
+    buffer.writeln("#PULP-NOTE: $note");
     buffer.writeln();
 
     // Process each media item.
@@ -120,14 +120,20 @@ Map<String, dynamic> parseM3UToJson(String m3uContent) {
     for (final line in lines) {
       if (line.isEmpty) continue;
 
-      // Handle custom meta tags
-      if (line.startsWith('#BLOOMEE-GENERATED_BY:')) {
+      // Handle custom meta tags.
+      // Accepts both the current `#PULP-` prefix and the legacy `#BLOOMEE-`
+      // prefix so playlists exported by older builds still import correctly.
+      if (line.startsWith('#PULP-GENERATED_BY:') ||
+          line.startsWith('#BLOOMEE-GENERATED_BY:')) {
         meta['generated_by'] = line.split(':').last.trim();
-      } else if (line.startsWith('#BLOOMEE-VERSION:')) {
+      } else if (line.startsWith('#PULP-VERSION:') ||
+          line.startsWith('#BLOOMEE-VERSION:')) {
         meta['version'] = line.split(':').last.trim();
-      } else if (line.startsWith('#BLOOMEE-EXPORTEDAT:')) {
+      } else if (line.startsWith('#PULP-EXPORTEDAT:') ||
+          line.startsWith('#BLOOMEE-EXPORTEDAT:')) {
         meta['exportedAt'] = line.split(':').last.trim();
-      } else if (line.startsWith('#BLOOMEE-NOTE:')) {
+      } else if (line.startsWith('#PULP-NOTE:') ||
+          line.startsWith('#BLOOMEE-NOTE:')) {
         meta['note'] = line.split(':').last.trim();
       } else if (line.startsWith('#PLAYLIST:')) {
         playlistName = line.split(':').last.trim();

@@ -1,4 +1,4 @@
-import 'package:Bloomee/core/models/backup/backup_document.dart';
+import 'package:Pulp/core/models/backup/backup_document.dart';
 
 enum RecoveryReason { automatic, beforeImport, beforeReset }
 

@@ -4,10 +4,10 @@ import 'dart:developer';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show ValueNotifier;
-import 'package:Bloomee/services/scrobble/lastfm_api.dart';
-import 'package:Bloomee/services/db/dao/cache_dao.dart';
-import 'package:Bloomee/services/scrobble/scrobble_provider.dart';
-import 'package:Bloomee/services/scrobble/scrobble_status.dart';
+import 'package:Pulp/services/scrobble/lastfm_api.dart';
+import 'package:Pulp/services/db/dao/cache_dao.dart';
+import 'package:Pulp/services/scrobble/scrobble_provider.dart';
+import 'package:Pulp/services/scrobble/scrobble_status.dart';
 
 /// Persistent, serialised outbox for scrobbles.
 ///

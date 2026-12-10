@@ -1,17 +1,17 @@
-import 'package:Bloomee/blocs/lyrics/lyrics_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/mini_player/mini_player_cubit.dart';
-import 'package:Bloomee/core/models/lyrics_models.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/src/rust/api/plugin/models.dart'
+import 'package:Pulp/blocs/lyrics/lyrics_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/mini_player/mini_player_cubit.dart';
+import 'package:Pulp/core/models/lyrics_models.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/src/rust/api/plugin/models.dart'
     show Track, Artwork, ImageLayout;
-import 'package:Bloomee/screens/screen/player_views/fullscreen_lyrics_view.dart';
-import 'package:Bloomee/screens/widgets/artwork_ambient_background.dart';
-import 'package:Bloomee/screens/widgets/gradient_progress_bar.dart';
+import 'package:Pulp/screens/screen/player_views/fullscreen_lyrics_view.dart';
+import 'package:Pulp/screens/widgets/artwork_ambient_background.dart';
+import 'package:Pulp/screens/widgets/gradient_progress_bar.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
-import 'package:Bloomee/screens/widgets/player_progress_bar.dart';
+import 'package:Pulp/screens/widgets/player_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -66,7 +66,7 @@ void main() {
     (player.engine as TestPlayerEngine)
         .positions
         .add(Duration(seconds: position));
-    final cubit = BloomeePlayerCubit(player);
+    final cubit = PulpPlayerCubit(player);
     final mini = MiniPlayerCubit(playerCubit: cubit);
     final lyrics = _Lyrics(LyricsLoaded(
         _document(offset: offset, plain: plain), player.currentTrackInfo));

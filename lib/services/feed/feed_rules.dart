@@ -1,4 +1,4 @@
-import 'package:Bloomee/services/feed/feed_item.dart';
+import 'package:Pulp/services/feed/feed_item.dart';
 
 /// What this install remembers about announcements. Stored as one small
 /// JSON setting and pruned to the ids still in the feed.

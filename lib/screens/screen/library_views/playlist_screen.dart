@@ -7,22 +7,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:rxdart/rxdart.dart';
 
-import 'package:Bloomee/blocs/current_playlist/cubit/current_playlist_cubit.dart';
-import 'package:Bloomee/blocs/downloader/cubit/downloader_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/models/media_playlist_model.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/screen/library_views/more_opts_sheet.dart';
-import 'package:Bloomee/screens/widgets/animated_list_item.dart';
-import 'package:Bloomee/screens/widgets/artwork_ambient_background.dart';
-import 'package:Bloomee/screens/widgets/more_bottom_sheet.dart';
-import 'package:Bloomee/screens/widgets/play_pause_widget.dart';
-import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/screens/widgets/song_tile.dart';
-import 'package:Bloomee/utils/load_image.dart';
+import 'package:Pulp/blocs/current_playlist/cubit/current_playlist_cubit.dart';
+import 'package:Pulp/blocs/downloader/cubit/downloader_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/models/media_playlist_model.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/screen/library_views/more_opts_sheet.dart';
+import 'package:Pulp/screens/widgets/animated_list_item.dart';
+import 'package:Pulp/screens/widgets/artwork_ambient_background.dart';
+import 'package:Pulp/screens/widgets/more_bottom_sheet.dart';
+import 'package:Pulp/screens/widgets/play_pause_widget.dart';
+import 'package:Pulp/screens/widgets/sign_board_widget.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/screens/widgets/song_tile.dart';
+import 'package:Pulp/utils/load_image.dart';
 
 part 'playlist_info_dialog.dart';
 
@@ -64,7 +64,7 @@ class _PlaylistViewState extends State<PlaylistView> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     _currentTrackId = player.mediaItem.map((m) => m?.id).distinct();
   }
 
@@ -134,8 +134,8 @@ class _PlaylistViewState extends State<PlaylistView> {
     final playlist = await _fullPlaylist();
     if (playlist == null || !mounted) return;
     await context
-        .read<BloomeePlayerCubit>()
-        .bloomeePlayer
+        .read<PulpPlayerCubit>()
+        .pulpPlayer
         .loadPlaylist(playlist, idx: index, doPlay: true);
   }
 
@@ -143,8 +143,8 @@ class _PlaylistViewState extends State<PlaylistView> {
     final playlist = await _fullPlaylist();
     if (playlist == null || !mounted) return;
     await context
-        .read<BloomeePlayerCubit>()
-        .bloomeePlayer
+        .read<PulpPlayerCubit>()
+        .pulpPlayer
         .loadPlaylist(playlist, doPlay: true, shuffling: true);
   }
 
@@ -152,8 +152,8 @@ class _PlaylistViewState extends State<PlaylistView> {
     final playlist = await _fullPlaylist();
     if (playlist == null || !mounted) return;
     await context
-        .read<BloomeePlayerCubit>()
-        .bloomeePlayer
+        .read<PulpPlayerCubit>()
+        .pulpPlayer
         .playOrResumePlaylist(playlist);
   }
 
@@ -354,8 +354,8 @@ class _PlaylistViewState extends State<PlaylistView> {
             sliver: StreamBuilder<String?>(
               stream: _currentTrackId,
               initialData: context
-                  .read<BloomeePlayerCubit>()
-                  .bloomeePlayer
+                  .read<PulpPlayerCubit>()
+                  .pulpPlayer
                   .mediaItem
                   .valueOrNull
                   ?.id,
@@ -721,7 +721,7 @@ class _Cover extends StatelessWidget {
 
 /// Play/pause locked to this playlist: shows "pause" only while this
 /// playlist is the playing queue; pressing play resumes it if it is already
-/// queued, otherwise loads it (see BloomeeMusicPlayer.playOrResumePlaylist).
+/// queued, otherwise loads it (see PulpMusicPlayer.playOrResumePlaylist).
 class _PlaylistPlayButton extends StatefulWidget {
   final String playlistTitle;
   final bool enabled;
@@ -743,7 +743,7 @@ class _PlaylistPlayButtonState extends State<_PlaylistPlayButton> {
   @override
   void initState() {
     super.initState();
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     _queueState = Rx.combineLatest2(
       player.queueTitle,
       player.engine.playingStream,
@@ -774,7 +774,7 @@ class _PlaylistPlayButtonState extends State<_PlaylistPlayButton> {
             size: 60,
             onPlay: widget.enabled ? () => widget.onPlay() : () {},
             onPause: () =>
-                context.read<BloomeePlayerCubit>().bloomeePlayer.pause(),
+                context.read<PulpPlayerCubit>().pulpPlayer.pause(),
           ),
         );
       },

@@ -26,13 +26,13 @@ pub static FLUTTER_RUST_BRIDGE_HANDLER: LazyLock<DefaultHandler<SimpleThreadPool
             .worker_threads(workers())
             .max_blocking_threads(MAX_BLOCKING_THREADS)
             .thread_keep_alive(Duration::from_secs(20))
-            .thread_name("bloomee-async")
+            .thread_name("pulp-async")
             .enable_all()
             .build()
             .expect("async runtime");
         let pool = threadpool::Builder::new()
             .num_threads(workers())
-            .thread_name("bloomee-sync".into())
+            .thread_name("pulp-sync".into())
             .build();
         DefaultHandler::new(
             SimpleExecutor::new(

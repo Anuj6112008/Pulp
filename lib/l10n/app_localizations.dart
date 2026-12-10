@@ -86,8 +86,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -95,9 +94,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -117,7 +114,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Bloomee'**
+  /// **'Welcome to Pulp'**
   String get onboardingTitle;
 
   /// No description provided for @onboardingSubtitle.
@@ -1515,7 +1512,7 @@ abstract class AppLocalizations {
   /// No description provided for @storageResetApp.
   ///
   /// In en, this message translates to:
-  /// **'Reset Bloomee App'**
+  /// **'Reset Pulp App'**
   String get storageResetApp;
 
   /// No description provided for @storageResetConfirmTitle.
@@ -1581,7 +1578,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateCheckSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'See if a newer version of Bloomee is available.'**
+  /// **'See if a newer version of Pulp is available.'**
   String get updateCheckSubtitle;
 
   /// No description provided for @updateAutoNotify.
@@ -1605,7 +1602,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateUpToDate.
   ///
   /// In en, this message translates to:
-  /// **'Bloomee is up to date'**
+  /// **'Pulp is up to date'**
   String get updateUpToDate;
 
   /// No description provided for @updateViewPreRelease.
@@ -1623,7 +1620,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateNewVersionAvailable.
   ///
   /// In en, this message translates to:
-  /// **'A new version of Bloomee is available'**
+  /// **'A new version of Pulp is available'**
   String get updateNewVersionAvailable;
 
   /// No description provided for @updateVersion.
@@ -2139,7 +2136,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutTipQuote.
   ///
   /// In en, this message translates to:
-  /// **'Enjoying Bloomee? You can support its development.'**
+  /// **'Enjoying Pulp? You can support its development.'**
   String get aboutTipQuote;
 
   /// No description provided for @aboutTipButton.
@@ -2151,7 +2148,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutTipDesc.
   ///
   /// In en, this message translates to:
-  /// **'Your contribution helps improve Bloomee.'**
+  /// **'Your contribution helps improve Pulp.'**
   String get aboutTipDesc;
 
   /// No description provided for @aboutGitHub.
@@ -2289,19 +2286,19 @@ abstract class AppLocalizations {
   /// No description provided for @songInfoSearchTitle.
   ///
   /// In en, this message translates to:
-  /// **'Search for this song in Bloomee'**
+  /// **'Search for this song in Pulp'**
   String get songInfoSearchTitle;
 
   /// No description provided for @songInfoSearchArtist.
   ///
   /// In en, this message translates to:
-  /// **'Search for this artist in Bloomee'**
+  /// **'Search for this artist in Pulp'**
   String get songInfoSearchArtist;
 
   /// No description provided for @songInfoSearchAlbum.
   ///
   /// In en, this message translates to:
-  /// **'Search for this album in Bloomee'**
+  /// **'Search for this album in Pulp'**
   String get songInfoSearchAlbum;
 
   /// No description provided for @eqTitle.
@@ -2454,11 +2451,11 @@ abstract class AppLocalizations {
   /// **'No content-importer plugins loaded.\nInstall an importer plugin to import playlists from external services.'**
   String get importNoPluginsLoaded;
 
-  /// No description provided for @importBloomeeFiles.
+  /// No description provided for @importPulpFiles.
   ///
   /// In en, this message translates to:
-  /// **'Import Bloomee Files'**
-  String get importBloomeeFiles;
+  /// **'Import Pulp Files'**
+  String get importPulpFiles;
 
   /// No description provided for @importM3UFiles.
   ///
@@ -2493,7 +2490,7 @@ abstract class AppLocalizations {
   /// No description provided for @importNoteMessage.
   ///
   /// In en, this message translates to:
-  /// **'You can only import files created by Bloomee.\nIf your file is from another source, it will not work. Continue anyway?'**
+  /// **'You can only import files created by Pulp.\nIf your file is from another source, it will not work. Continue anyway?'**
   String get importNoteMessage;
 
   /// No description provided for @importTitle.
@@ -3027,7 +3024,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateAvailableBody.
   ///
   /// In en, this message translates to:
-  /// **'A new version of Bloomee is available.\n\nVersion: {ver}+{build}'**
+  /// **'A new version of Pulp is available.\n\nVersion: {ver}+{build}'**
   String updateAvailableBody(String ver, String build);
 
   /// No description provided for @pluginSnackbarInstalled.
@@ -3045,7 +3042,7 @@ abstract class AppLocalizations {
   /// No description provided for @pluginBootstrapTitle.
   ///
   /// In en, this message translates to:
-  /// **'Setting up Bloomee'**
+  /// **'Setting up Pulp'**
   String get pluginBootstrapTitle;
 
   /// No description provided for @pluginBootstrapProgress.
@@ -3141,7 +3138,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupResetPending.
   ///
   /// In en, this message translates to:
-  /// **'Reset scheduled. Close and reopen Bloomee to complete it.'**
+  /// **'Reset scheduled. Close and reopen Pulp to complete it.'**
   String get backupResetPending;
 
   /// No description provided for @backupPreviewCounts.
@@ -3160,7 +3157,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupRefreshFailed.
   ///
   /// In en, this message translates to:
-  /// **'Data was imported. Close and reopen Bloomee to refresh all preferences.'**
+  /// **'Data was imported. Close and reopen Pulp to refresh all preferences.'**
   String get backupRefreshFailed;
 
   /// No description provided for @backupRecoveryCopies.
@@ -3257,7 +3254,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupStartupFailed.
   ///
   /// In en, this message translates to:
-  /// **'Bloomee could not start'**
+  /// **'Pulp could not start'**
   String get backupStartupFailed;
 
   /// No description provided for @backupStartupFailedDetails.
@@ -3461,7 +3458,7 @@ abstract class AppLocalizations {
   /// No description provided for @pluginBootstrapInternetBody.
   ///
   /// In en, this message translates to:
-  /// **'Bloomee needs an internet connection once to detect your country and set up the plugin engine.'**
+  /// **'Pulp needs an internet connection once to detect your country and set up the plugin engine.'**
   String get pluginBootstrapInternetBody;
 
   /// No description provided for @buttonExit.
@@ -3965,7 +3962,7 @@ abstract class AppLocalizations {
   /// No description provided for @discordKindListening.
   ///
   /// In en, this message translates to:
-  /// **'Listening to Bloomee'**
+  /// **'Listening to Pulp'**
   String get discordKindListening;
 
   /// No description provided for @discordWhenPaused.
@@ -4211,7 +4208,7 @@ abstract class AppLocalizations {
   /// No description provided for @windowCloseQuit.
   ///
   /// In en, this message translates to:
-  /// **'Quit Bloomee'**
+  /// **'Quit Pulp'**
   String get windowCloseQuit;
 
   /// No description provided for @windowCloseQuitSubtitle.
@@ -4235,13 +4232,13 @@ abstract class AppLocalizations {
   /// No description provided for @windowTrayFootnote.
   ///
   /// In en, this message translates to:
-  /// **'Click the tray icon to bring Bloomee back, or right-click it for playback controls.'**
+  /// **'Click the tray icon to bring Pulp back, or right-click it for playback controls.'**
   String get windowTrayFootnote;
 
   /// No description provided for @windowTrayFootnoteMac.
   ///
   /// In en, this message translates to:
-  /// **'Click the menu bar icon for playback controls or to bring Bloomee back.'**
+  /// **'Click the menu bar icon for playback controls or to bring Pulp back.'**
   String get windowTrayFootnoteMac;
 
   /// No description provided for @windowTrayFootnoteLinux.
@@ -4283,19 +4280,19 @@ abstract class AppLocalizations {
   /// No description provided for @trayShowWindow.
   ///
   /// In en, this message translates to:
-  /// **'Show Bloomee'**
+  /// **'Show Pulp'**
   String get trayShowWindow;
 
   /// No description provided for @trayHideWindow.
   ///
   /// In en, this message translates to:
-  /// **'Hide Bloomee'**
+  /// **'Hide Pulp'**
   String get trayHideWindow;
 
   /// No description provided for @trayQuit.
   ///
   /// In en, this message translates to:
-  /// **'Quit Bloomee'**
+  /// **'Quit Pulp'**
   String get trayQuit;
 
   /// No description provided for @feedKindAnnouncement.
@@ -4331,7 +4328,7 @@ abstract class AppLocalizations {
   /// No description provided for @feedUpdateTitle.
   ///
   /// In en, this message translates to:
-  /// **'Bloomee {version} is available'**
+  /// **'Pulp {version} is available'**
   String feedUpdateTitle(String version);
 
   /// No description provided for @feedUpdateBody.

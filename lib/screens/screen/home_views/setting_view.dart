@@ -1,22 +1,22 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:Bloomee/screens/screen/home_views/setting_views/about.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/appui_setting.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/local_music_setting.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/plugin_defaults_setting.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/storage_setting.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/country_setting.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/download_setting.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/lastfm_setting.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/discord_setting.dart';
-import 'package:Bloomee/services/desktop_window.dart';
-import 'package:Bloomee/services/discord_service.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/window_setting.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/player_setting.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/updates_setting.dart';
-import 'package:Bloomee/screens/screen/plugin_manager_screen.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/about.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/appui_setting.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/local_music_setting.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/plugin_defaults_setting.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/storage_setting.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/country_setting.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/download_setting.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/lastfm_setting.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/discord_setting.dart';
+import 'package:Pulp/services/desktop_window.dart';
+import 'package:Pulp/services/discord_service.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/window_setting.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/player_setting.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/updates_setting.dart';
+import 'package:Pulp/screens/screen/plugin_manager_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
 
 class SettingsView extends StatelessWidget {

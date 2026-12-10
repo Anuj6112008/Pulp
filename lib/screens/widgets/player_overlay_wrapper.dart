@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:Bloomee/blocs/mini_player/mini_player_cubit.dart';
-import 'package:Bloomee/blocs/player_overlay/player_overlay_cubit.dart';
-import 'package:Bloomee/screens/screen/player_screen.dart';
-import 'package:Bloomee/screens/widgets/player_view_activity.dart';
-import 'package:Bloomee/screens/widgets/window_frame.dart';
+import 'package:Pulp/blocs/mini_player/mini_player_cubit.dart';
+import 'package:Pulp/blocs/player_overlay/player_overlay_cubit.dart';
+import 'package:Pulp/screens/screen/player_screen.dart';
+import 'package:Pulp/screens/widgets/player_view_activity.dart';
+import 'package:Pulp/screens/widgets/window_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

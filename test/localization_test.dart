@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/l10n/equalizer_labels.dart';
-import 'package:Bloomee/l10n/language_options.dart';
-import 'package:Bloomee/screens/widgets/shortcut_indicator_overlay.dart';
-import 'package:Bloomee/screens/widgets/global_footer.dart';
-import 'package:Bloomee/services/shortcut_indicator_service.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/equalizer_labels.dart';
+import 'package:Pulp/l10n/language_options.dart';
+import 'package:Pulp/screens/widgets/shortcut_indicator_overlay.dart';
+import 'package:Pulp/screens/widgets/global_footer.dart';
+import 'package:Pulp/services/shortcut_indicator_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';

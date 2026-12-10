@@ -1,17 +1,17 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/utils/artwork_glow_color.dart';
-import 'package:Bloomee/core/adapters/track_adapter.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/utils/artwork_glow_color.dart';
+import 'package:Pulp/core/adapters/track_adapter.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
-import 'package:Bloomee/core/models/exported.dart' hide MediaItem;
-import 'package:Bloomee/screens/widgets/media_metadata_links.dart';
-import 'package:Bloomee/utils/load_image.dart';
+import 'package:Pulp/core/models/exported.dart' hide MediaItem;
+import 'package:Pulp/screens/widgets/media_metadata_links.dart';
+import 'package:Pulp/utils/load_image.dart';
 
 import 'more_bottom_sheet.dart';
 
@@ -95,12 +95,12 @@ class _UpNextPanelState extends State<UpNextPanel> {
   late bool _isExpanded;
   double _minSheetSize = 0.1;
   double _maxSheetSize = 0.9;
-  late final BloomeePlayerCubit _playerCubit;
+  late final PulpPlayerCubit _playerCubit;
 
   @override
   void initState() {
     super.initState();
-    _playerCubit = context.read<BloomeePlayerCubit>();
+    _playerCubit = context.read<PulpPlayerCubit>();
     _isExpanded = widget.startExpanded;
 
     widget.controller?._attach(
@@ -218,7 +218,7 @@ class _PanelContent extends StatelessWidget {
   final bool isExpanded;
   final VoidCallback onHeaderTap;
   final ScrollController scrollController;
-  final BloomeePlayerCubit playerCubit;
+  final PulpPlayerCubit playerCubit;
 
   const _PanelContent({
     required this.peekHeight,
@@ -318,7 +318,7 @@ class _CompactHeader extends StatelessWidget {
 }
 
 class _QueueInfoRow extends StatelessWidget {
-  final BloomeePlayerCubit playerCubit;
+  final PulpPlayerCubit playerCubit;
   const _QueueInfoRow({required this.playerCubit});
 
   @override
@@ -331,8 +331,8 @@ class _QueueInfoRow extends StatelessWidget {
         children: [
           Expanded(
             child: StreamBuilder<List<MediaItem>>(
-              stream: playerCubit.bloomeePlayer.queue,
-              initialData: playerCubit.bloomeePlayer.queue.valueOrNull,
+              stream: playerCubit.pulpPlayer.queue,
+              initialData: playerCubit.pulpPlayer.queue.valueOrNull,
               builder: (context, snapshot) {
                 return Text(l10n.upNextItemsInQueue(snapshot.data?.length ?? 0),
                     maxLines: 1,
@@ -352,13 +352,13 @@ class _QueueInfoRow extends StatelessWidget {
 /// Pill-styled "Clear Queue" button that keeps only the currently
 /// playing track and removes everything else from the queue.
 class _ClearQueueButton extends StatelessWidget {
-  final BloomeePlayerCubit playerCubit;
+  final PulpPlayerCubit playerCubit;
   const _ClearQueueButton({required this.playerCubit});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => playerCubit.bloomeePlayer.clearQueue(),
+      onTap: () => playerCubit.pulpPlayer.clearQueue(),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
@@ -394,7 +394,7 @@ class _ClearQueueButton extends StatelessWidget {
 }
 
 class _DesktopLayout extends StatelessWidget {
-  final BloomeePlayerCubit playerCubit;
+  final PulpPlayerCubit playerCubit;
   final VoidCallback? onCollapse;
   const _DesktopLayout({required this.playerCubit, this.onCollapse});
 
@@ -425,7 +425,7 @@ class _DesktopLayout extends StatelessWidget {
 /// would re-blur the window on every scroll and transition frame). The light
 /// is painted on its own layer and only repaints when the cover changes.
 class _GlassQueueSurface extends StatefulWidget {
-  final BloomeePlayerCubit playerCubit;
+  final PulpPlayerCubit playerCubit;
   final Widget child;
   const _GlassQueueSurface({required this.playerCubit, required this.child});
 
@@ -444,7 +444,7 @@ class _GlassQueueSurfaceState extends State<_GlassQueueSurface> {
   @override
   void initState() {
     super.initState();
-    _artSub = widget.playerCubit.bloomeePlayer.mediaItem
+    _artSub = widget.playerCubit.pulpPlayer.mediaItem
         .map((item) {
           if (item == null) return '';
           final thumb = mediaItemToTrack(item).thumbnail;
@@ -605,7 +605,7 @@ class _GlassLightPainter extends CustomPainter {
 }
 
 class _DesktopHeader extends StatelessWidget {
-  final BloomeePlayerCubit playerCubit;
+  final PulpPlayerCubit playerCubit;
   final VoidCallback? onCollapse;
   const _DesktopHeader({required this.playerCubit, this.onCollapse});
 
@@ -633,11 +633,11 @@ class _DesktopHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 StreamBuilder<int>(
-                  stream: playerCubit.bloomeePlayer.queue
+                  stream: playerCubit.pulpPlayer.queue
                       .map((q) => q.length)
                       .distinct(),
                   initialData:
-                      playerCubit.bloomeePlayer.queue.valueOrNull?.length ?? 0,
+                      playerCubit.pulpPlayer.queue.valueOrNull?.length ?? 0,
                   builder: (context, snapshot) => Text(
                     l10n.upNextItemsInQueue(snapshot.data ?? 0),
                     maxLines: 1,
@@ -655,7 +655,7 @@ class _DesktopHeader extends StatelessWidget {
           _GlassPillButton(
             icon: Icons.playlist_remove_rounded,
             label: 'Clear',
-            onTap: playerCubit.bloomeePlayer.clearQueue,
+            onTap: playerCubit.pulpPlayer.clearQueue,
           ),
           const SizedBox(width: 4),
           IconButton(
@@ -730,7 +730,7 @@ class _HairlineDivider extends StatelessWidget {
 }
 
 class _DesktopSongList extends StatefulWidget {
-  final BloomeePlayerCubit playerCubit;
+  final PulpPlayerCubit playerCubit;
   const _DesktopSongList({required this.playerCubit});
 
   @override
@@ -746,7 +746,7 @@ class _DesktopSongListState extends State<_DesktopSongList> {
   /// Only the playing id matters to the list; metadata refreshes of the same
   /// song (duration, artwork) must not rebuild every visible row.
   late final Stream<String?> _currentId = widget
-      .playerCubit.bloomeePlayer.mediaItem
+      .playerCubit.pulpPlayer.mediaItem
       .map((item) => item?.id)
       .distinct();
 
@@ -784,8 +784,8 @@ class _DesktopSongListState extends State<_DesktopSongList> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<List<MediaItem>>(
-      stream: widget.playerCubit.bloomeePlayer.queue,
-      initialData: widget.playerCubit.bloomeePlayer.queue.valueOrNull,
+      stream: widget.playerCubit.pulpPlayer.queue,
+      initialData: widget.playerCubit.pulpPlayer.queue.valueOrNull,
       builder: (context, queueSnapshot) {
         if (!queueSnapshot.hasData) {
           return const Center(
@@ -797,7 +797,7 @@ class _DesktopSongListState extends State<_DesktopSongList> {
         return StreamBuilder<String?>(
           stream: _currentId,
           initialData:
-              widget.playerCubit.bloomeePlayer.mediaItem.valueOrNull?.id,
+              widget.playerCubit.pulpPlayer.mediaItem.valueOrNull?.id,
           builder: (context, idSnapshot) {
             final currentId = idSnapshot.data;
             if (currentId != null && currentId != _lastPlayingId) {
@@ -815,7 +815,7 @@ class _DesktopSongListState extends State<_DesktopSongList> {
               padding: const EdgeInsets.fromLTRB(6, 6, 6, 12),
               itemCount: queue.length,
               itemExtent: _itemHeight,
-              onReorder: widget.playerCubit.bloomeePlayer.moveQueueItem,
+              onReorder: widget.playerCubit.pulpPlayer.moveQueueItem,
               buildDefaultDragHandles: false,
               proxyDecorator: _queueProxyDecorator,
               itemBuilder: (context, index) {
@@ -837,7 +837,7 @@ class _DesktopSongListState extends State<_DesktopSongList> {
 }
 
 class _SongListSliver extends StatefulWidget {
-  final BloomeePlayerCubit playerCubit;
+  final PulpPlayerCubit playerCubit;
   final ScrollController scrollController;
   const _SongListSliver(
       {required this.playerCubit, required this.scrollController});
@@ -883,8 +883,8 @@ class _SongListSliverState extends State<_SongListSliver> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<List<MediaItem>>(
-      stream: widget.playerCubit.bloomeePlayer.queue,
-      initialData: widget.playerCubit.bloomeePlayer.queue.valueOrNull,
+      stream: widget.playerCubit.pulpPlayer.queue,
+      initialData: widget.playerCubit.pulpPlayer.queue.valueOrNull,
       builder: (context, queueSnapshot) {
         if (!queueSnapshot.hasData) {
           return const SliverToBoxAdapter(child: SizedBox.shrink());
@@ -892,8 +892,8 @@ class _SongListSliverState extends State<_SongListSliver> {
         final queue = queueSnapshot.data!;
 
         return StreamBuilder<MediaItem?>(
-          stream: widget.playerCubit.bloomeePlayer.mediaItem,
-          initialData: widget.playerCubit.bloomeePlayer.mediaItem.valueOrNull,
+          stream: widget.playerCubit.pulpPlayer.mediaItem,
+          initialData: widget.playerCubit.pulpPlayer.mediaItem.valueOrNull,
           builder: (context, mediaSnapshot) {
             final currentId = mediaSnapshot.data?.id;
             if (currentId != null && currentId != _lastPlayingId) {
@@ -907,7 +907,7 @@ class _SongListSliverState extends State<_SongListSliver> {
             return SliverReorderableList(
               itemCount: queue.length,
               itemExtent: _itemHeight,
-              onReorder: widget.playerCubit.bloomeePlayer.moveQueueItem,
+              onReorder: widget.playerCubit.pulpPlayer.moveQueueItem,
               proxyDecorator: _queueProxyDecorator,
               itemBuilder: (context, index) {
                 return _QueueItem(
@@ -974,7 +974,7 @@ Widget _queueProxyDecorator(
 class _QueueItem extends StatefulWidget {
   final MediaItem mediaItem;
   final int index;
-  final BloomeePlayerCubit playerCubit;
+  final PulpPlayerCubit playerCubit;
   final bool isDesktop;
   final bool isPlaying;
 
@@ -1007,7 +1007,7 @@ class _QueueItemState extends State<_QueueItem> {
       );
 
   void _remove() =>
-      widget.playerCubit.bloomeePlayer.removeQueueItemAt(widget.index);
+      widget.playerCubit.pulpPlayer.removeQueueItemAt(widget.index);
 
   @override
   Widget build(BuildContext context) {
@@ -1035,7 +1035,7 @@ class _QueueItemState extends State<_QueueItem> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () =>
-              widget.playerCubit.bloomeePlayer.skipToQueueItem(widget.index),
+              widget.playerCubit.pulpPlayer.skipToQueueItem(widget.index),
           onSecondaryTap: () => _openOptions(track),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 4, 0),

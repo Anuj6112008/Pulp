@@ -1,19 +1,19 @@
 import 'dart:developer';
 
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/downloader/cubit/downloader_cubit.dart';
-import 'package:Bloomee/core/models/media_playlist_model.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/screens/widgets/downloading_item.dart';
-import 'package:Bloomee/screens/widgets/more_bottom_sheet.dart';
-import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
-import 'package:Bloomee/screens/widgets/backup_import_flow.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/screens/widgets/song_tile.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/downloader/cubit/downloader_cubit.dart';
+import 'package:Pulp/core/models/media_playlist_model.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/screens/widgets/downloading_item.dart';
+import 'package:Pulp/screens/widgets/more_bottom_sheet.dart';
+import 'package:Pulp/screens/widgets/sign_board_widget.dart';
+import 'package:Pulp/screens/widgets/backup_import_flow.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/screens/widgets/song_tile.dart';
 import 'package:flutter/material.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
 
 class OfflineScreen extends StatefulWidget {
@@ -127,8 +127,8 @@ class _OfflineScreenState extends State<OfflineScreen> {
 
                                 try {
                                   context
-                                      .read<BloomeePlayerCubit>()
-                                      .bloomeePlayer
+                                      .read<PulpPlayerCubit>()
+                                      .pulpPlayer
                                       .loadPlaylist(
                                         Playlist(
                                           tracks: state.downloaded,

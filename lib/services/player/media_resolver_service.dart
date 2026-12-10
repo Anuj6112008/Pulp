@@ -1,20 +1,20 @@
-import 'package:Bloomee/services/download/download_storage.dart';
+import 'package:Pulp/services/download/download_storage.dart';
 import 'dart:developer';
 import 'dart:async';
 
-import 'package:Bloomee/core/events/global_event_bus.dart';
-import 'package:Bloomee/core/constants/setting_keys.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/plugins/errors/plugin_exceptions.dart';
-import 'package:Bloomee/plugins/utils/media_id.dart';
-import 'package:Bloomee/services/db/dao/download_dao.dart';
-import 'package:Bloomee/services/db/dao/playlist_dao.dart';
-import 'package:Bloomee/services/db/dao/settings_dao.dart';
-import 'package:Bloomee/services/db/dao/track_dao.dart';
-import 'package:Bloomee/services/db/db_provider.dart';
-import 'package:Bloomee/services/plugin/plugin_service.dart';
-import 'package:Bloomee/services/player/stream_quality_selector.dart';
-import 'package:Bloomee/src/rust/api/plugin/commands.dart';
+import 'package:Pulp/core/events/global_event_bus.dart';
+import 'package:Pulp/core/constants/setting_keys.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/plugins/errors/plugin_exceptions.dart';
+import 'package:Pulp/plugins/utils/media_id.dart';
+import 'package:Pulp/services/db/dao/download_dao.dart';
+import 'package:Pulp/services/db/dao/playlist_dao.dart';
+import 'package:Pulp/services/db/dao/settings_dao.dart';
+import 'package:Pulp/services/db/dao/track_dao.dart';
+import 'package:Pulp/services/db/db_provider.dart';
+import 'package:Pulp/services/plugin/plugin_service.dart';
+import 'package:Pulp/services/player/stream_quality_selector.dart';
+import 'package:Pulp/src/rust/api/plugin/commands.dart';
 
 class ResolvedMediaSource {
   final Uri uri;

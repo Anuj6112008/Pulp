@@ -2,12 +2,12 @@
 
 ### Added
 - **Custom Desktop Title Bar**: A new title bar with round minimize, maximize, and close buttons looks the same on Windows, Linux, and macOS, while keeping native snapping, resizing, window animations, and the taskbar.
-- **Close Button Options**: Choose whether closing the window keeps music playing in the system tray (menu bar on macOS), minimizes the window, or quits Bloomee, in Settings > Window & Tray.
-- **System Tray Controls**: The tray icon shows the current song and offers Play/Pause, Next, Previous, Show/Hide, and Quit. On Windows, clicking it brings Bloomee back.
-- **Microsoft Store Package**: Bloomee can now be packaged for the Microsoft Store. Store installs are updated by the Store and skip the in-app update check.
+- **Close Button Options**: Choose whether closing the window keeps music playing in the system tray (menu bar on macOS), minimizes the window, or quits Pulp, in Settings > Window & Tray.
+- **System Tray Controls**: The tray icon shows the current song and offers Play/Pause, Next, Previous, Show/Hide, and Quit. On Windows, clicking it brings Pulp back.
+- **Microsoft Store Package**: Pulp can now be packaged for the Microsoft Store. Store installs are updated by the Store and skip the in-app update check.
 - **Last.fm Scrobble Queue**: Scrobbles are saved while offline and sent automatically later, with sync status, a pending count, Sync Now, and Clear Queue in Last.fm settings.
 - **Windows Media Controls**: The Windows media overlay now shows the song's position and cover art and can seek.
-- **News & Announcements**: The bell on Home now shows news, our other apps, sign-up links, and important notices published on the Bloomee website, plus any available update. New entries are marked, can be dismissed, and work offline. One small card can appear on Home; turn it off in Settings > Updates & news.
+- **News & Announcements**: The bell on Home now shows news, our other apps, sign-up links, and important notices published on the Pulp website, plus any available update. New entries are marked, can be dismissed, and work offline. One small card can appear on Home; turn it off in Settings > Updates & news.
 
 ### Changed
 - **Home Page**: Faster and smoother with the same look. Sections load only as you scroll to them, artwork is decoded at the size shown, and loading placeholders keep the page from jumping.
@@ -18,18 +18,18 @@
 - **Playlist Play Button**: Playing a playlist that is already queued resumes it instead of restarting it, and adding a whole playlist to the queue skips songs already queued.
 - **Navigation Layout**: Phones always use the bottom navigation bar, tablets use the side rail, and desktop windows switch by width.
 - **Search and Sheets**: Faster search, lyrics search, and option sheets with less rendering work.
-- **Window Name**: The window and Start menu now show Bloomee🌸.
-- **Update Checks**: Bloomee checks for updates once per launch instead of up to three times, and the update dialog appears once per new version instead of on every launch.
-- **Plugin Requests**: Home sections, search, charts and suggestions load faster. All plugins and downloads now share one compressed network connection pool, and Bloomee runs on fewer background threads.
+- **Window Name**: The window and Start menu now show Pulp🌸.
+- **Update Checks**: Pulp checks for updates once per launch instead of up to three times, and the update dialog appears once per new version instead of on every launch.
+- **Plugin Requests**: Home sections, search, charts and suggestions load faster. All plugins and downloads now share one compressed network connection pool, and Pulp runs on fewer background threads.
 - **Track Matching**: Matching songs across plugins for charts, imports and replacements now runs in native code, about five times faster, with the same results.
 
 ### Fixed
 - Fixed the full player's progress bar freezing at the start of a song after opening the player.
-- Fixed the chart carousel slowing down or freezing Home at startup. It starts sliding a few seconds after Home appears and pauses while you touch it, while Home is covered or scrolled away, and while Bloomee is minimized or in the tray. On desktop, arrows appear when you hover over it.
+- Fixed the chart carousel slowing down or freezing Home at startup. It starts sliding a few seconds after Home appears and pauses while you touch it, while Home is covered or scrolled away, and while Pulp is minimized or in the tray. On desktop, arrows appear when you hover over it.
 - Fixed songs being skipped silently when their stream stopped early.
 - Fixed playback errors from a preloaded song being blamed on the wrong track.
 - Fixed queue changes made in quick succession sometimes not being saved.
-- Opening Bloomee again while it is running, including from the tray, now brings the existing window back instead of starting a second copy.
+- Opening Pulp again while it is running, including from the tray, now brings the existing window back instead of starting a second copy.
 - Tray and window menus on Windows now use the dark theme.
 - Notifications are no longer deleted when you leave the notifications screen.
 - The "Update alerts" switch now shows its real state; it appeared off while alerts were on.
@@ -41,7 +41,7 @@
 - Rust: one shared async `reqwest` client (gzip, zstd) replaces six blocking clients; the bridge runs on a custom handler with 2 to 4 workers and at most 16 blocking threads; downloads are async. Removed the unused `host_funcs` module.
 - Track matching moved to `rust/src/api/matching.rs`; `fuzzywuzzy` and the unused `string_similarity` were removed. `test/track_matching_test.dart` checks it against the previous Dart scores (`rust/tests/fixtures/match_scores.json`) when the native library is built.
 - Plugin benchmark: `cargo test --release --lib bench -- --ignored --nocapture --test-threads 1` in rust/.
-- Announcements are published from the git-ignored `ghpage/feed.json` straight to the `ghpage` branch by `deploy_page.py --feed`, which rejects an invalid feed. See docs/announcements.md. Preview with `flutter run --dart-define=BLOOMEE_FEED=ghpage/feed.json`, or render `test/feed_preview_test.dart` to PNG.
+- Announcements are published from the git-ignored `ghpage/feed.json` straight to the `ghpage` branch by `deploy_page.py --feed`, which rejects an invalid feed. See docs/announcements.md. Preview with `flutter run --dart-define=PULP_FEED=ghpage/feed.json`, or render `test/feed_preview_test.dart` to PNG.
 
 ## [3.1.0+207] - 2026-10-21
 
@@ -129,7 +129,7 @@
 - **New Plugin Runtime [bex]**: Introduced a Rust-backed plugin system built with waclay + wasmi, loading, unloading, execution, and updates.
 - **Lyrics Viewer + Lyrics Offset**: You can now offset lyrics if lyrics are not syncing up.
 - **Equalizer support now available**: Equalizer support is now available for all devices😊.
-- **Languages support is expanding**: Strings are localized so soon you will have bloomee in your own languages.
+- **Languages support is expanding**: Strings are localized so soon you will have pulp in your own languages.
 - **Karaoke style Lyrics**: Bydefault we will now have karaoke style lyrics player.
 - **Playlist ordering and pinning**: Playlists in library can now be pinned or reordered as user wants.
 - **Crossfade support**: Crossfade is now supported for all device.

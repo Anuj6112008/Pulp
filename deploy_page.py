@@ -445,7 +445,7 @@ def publish_feed_only(repo_root: Path, dry_run: bool = False) -> int:
             log(f"❌ Push failed (was {BRANCH} updated meanwhile? re-run): {push.stderr}")
             return 1
         log("✅ Feed published. GitHub Pages updates in about a minute:")
-        log("   https://hemantkarya.github.io/BloomeeTunes/feed.json")
+        log("   https://raw.githubusercontent.com/Anuj6112008/Pulp/main/site/feed.json")
         return 0
     finally:
         git("worktree", "remove", "--force", str(wt), cwd=repo_root, check=False)

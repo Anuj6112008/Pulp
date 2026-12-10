@@ -1,19 +1,19 @@
 import 'dart:async';
 
-import 'package:Bloomee/blocs/lyrics/lyrics_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/mini_player/mini_player_cubit.dart';
-import 'package:Bloomee/core/adapters/track_adapter.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/screen/player_views/lyrics_search.dart';
-import 'package:Bloomee/screens/widgets/artwork_ambient_background.dart';
-import 'package:Bloomee/screens/widgets/player_progress_bar.dart';
-import 'package:Bloomee/screens/widgets/media_metadata_links.dart';
-import 'package:Bloomee/screens/widgets/play_pause_widget.dart';
-import 'package:Bloomee/screens/widgets/up_next_panel.dart';
-import 'package:Bloomee/screens/widgets/window_frame.dart';
-import 'package:Bloomee/utils/lyrics_timing.dart';
+import 'package:Pulp/blocs/lyrics/lyrics_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/mini_player/mini_player_cubit.dart';
+import 'package:Pulp/core/adapters/track_adapter.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/screen/player_views/lyrics_search.dart';
+import 'package:Pulp/screens/widgets/artwork_ambient_background.dart';
+import 'package:Pulp/screens/widgets/player_progress_bar.dart';
+import 'package:Pulp/screens/widgets/media_metadata_links.dart';
+import 'package:Pulp/screens/widgets/play_pause_widget.dart';
+import 'package:Pulp/screens/widgets/up_next_panel.dart';
+import 'package:Pulp/screens/widgets/window_frame.dart';
+import 'package:Pulp/utils/lyrics_timing.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -43,7 +43,7 @@ class _FullscreenLyricsViewState extends State<FullscreenLyricsView> {
   void initState() {
     super.initState();
     _trackId =
-        context.read<BloomeePlayerCubit>().bloomeePlayer.currentTrackInfo.id;
+        context.read<PulpPlayerCubit>().pulpPlayer.currentTrackInfo.id;
     final state = context.read<LyricsCubit>().state;
     if (state is LyricsLoaded && state.track.id == _trackId) {
       _offset = Duration(milliseconds: state.lyrics.offset ?? 0);
@@ -117,7 +117,7 @@ class _FullscreenLyricsViewState extends State<FullscreenLyricsView> {
   Future<void> _openSettings() async {
     final cubit = context.read<LyricsCubit>();
     final state = cubit.state;
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     final track = player.currentTrackInfo;
     final loaded = state is LyricsLoaded && state.track.id == track.id;
     final action = await showModalBottomSheet<_LyricsAction>(
@@ -190,7 +190,7 @@ class _FullscreenLyricsViewState extends State<FullscreenLyricsView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     final desktop = MediaQuery.sizeOf(context).width > 800;
     return CallbackShortcuts(
         bindings: {const SingleActivator(LogicalKeyboardKey.escape): _back},
@@ -489,7 +489,7 @@ class _LyricsTrackHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     return StreamBuilder<MediaItem?>(
       stream: player.mediaItem,
       initialData: player.mediaItem.valueOrNull,
@@ -522,8 +522,8 @@ class _LyricsTransport extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<BloomeePlayerCubit>();
-    final player = cubit.bloomeePlayer;
+    final cubit = context.read<PulpPlayerCubit>();
+    final player = cubit.pulpPlayer;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.2),
@@ -643,7 +643,7 @@ class _FullscreenSyncedLyricsState extends State<FullscreenSyncedLyrics> {
   @override
   void initState() {
     super.initState();
-    final engine = context.read<BloomeePlayerCubit>().bloomeePlayer.engine;
+    final engine = context.read<PulpPlayerCubit>().pulpPlayer.engine;
     _currentIndex = lyricIndexAt(widget.state.lyrics.parsedLyrics!.lyrics,
         engine.position + widget.lyricOffset);
     _positionSubscription = engine.positionStream.listen(_onPosition);
@@ -668,7 +668,7 @@ class _FullscreenSyncedLyricsState extends State<FullscreenSyncedLyrics> {
       _following = true;
     }
     final position =
-        context.read<BloomeePlayerCubit>().bloomeePlayer.engine.position;
+        context.read<PulpPlayerCubit>().pulpPlayer.engine.position;
     _onPosition(position);
   }
 
@@ -703,7 +703,7 @@ class _FullscreenSyncedLyricsState extends State<FullscreenSyncedLyrics> {
   }
 
   Future<void> _seek(int index) async {
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
     final position = lyricSeekPosition(
         widget.state.lyrics.parsedLyrics!.lyrics[index].start,
         widget.lyricOffset,

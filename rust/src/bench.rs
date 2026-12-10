@@ -2,7 +2,7 @@
 //!
 //!   cargo test --release --lib bench -- --ignored --nocapture --test-threads 1
 //!
-//! BLOOMEE_PLUGINS_DIR overrides the plugins folder.
+//! PULP_PLUGINS_DIR overrides the plugins folder.
 
 use crate::api::plugin::commands::{
     ChartProviderCommand, ContentResolverCommand, ContentSearchFilter, PluginRequest,
@@ -13,9 +13,9 @@ use crate::api::plugin::types::PluginType;
 use std::time::Instant;
 
 fn plugins_dir() -> String {
-    std::env::var("BLOOMEE_PLUGINS_DIR").unwrap_or_else(|_| {
+    std::env::var("PULP_PLUGINS_DIR").unwrap_or_else(|_| {
         let appdata = std::env::var("APPDATA").expect("APPDATA");
-        format!("{appdata}/Bloomee/bloomee/plugins")
+        format!("{appdata}/Pulp/pulp/plugins")
     })
 }
 
@@ -106,7 +106,7 @@ async fn run() {
     let loaded = load_all(&manager).await;
     report("after loading plugins", base);
 
-    if std::env::var("BLOOMEE_BENCH_OFFLINE").is_ok() {
+    if std::env::var("PULP_BENCH_OFFLINE").is_ok() {
         return;
     }
 

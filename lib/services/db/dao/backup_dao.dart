@@ -1,14 +1,14 @@
-import 'package:Bloomee/core/models/backup/backup_settings_policy.dart';
-import 'package:Bloomee/core/models/backup/backup_document.dart';
-import 'package:Bloomee/services/db/global_db.dart';
+import 'package:Pulp/core/models/backup/backup_settings_policy.dart';
+import 'package:Pulp/core/models/backup/backup_document.dart';
+import 'package:Pulp/services/db/global_db.dart';
 import 'package:isar_community/isar.dart';
 import 'dart:isolate';
 import 'dart:io';
 import 'package:path/path.dart' as p;
-import 'package:Bloomee/services/db/dao/download_dao.dart';
-import 'package:Bloomee/services/db/database_schemas.dart';
-import 'package:Bloomee/core/models/backup/recovery_copy.dart';
-import 'package:Bloomee/plugins/utils/media_id.dart';
+import 'package:Pulp/services/db/dao/download_dao.dart';
+import 'package:Pulp/services/db/database_schemas.dart';
+import 'package:Pulp/core/models/backup/recovery_copy.dart';
+import 'package:Pulp/plugins/utils/media_id.dart';
 
 /// Portable snapshots and atomic imports. The live Isar instance is never closed.
 class BackupDAO {

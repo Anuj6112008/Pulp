@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -15,22 +15,22 @@ const Color kCardBackgroundColor = Color.fromRGBO(40, 32, 50, 0.18);
 
 // Gradients
 const Gradient kTitleGradient = LinearGradient(
-  colors: [Color(0xFFFEBD88), Color(0xFFF17C98)],
+  colors: [Color(0xFFFFB347), Color(0xFFFF7A1A)],
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
 );
 const Gradient kButtonGradient = LinearGradient(
-  colors: [Color(0xFFFFB88C), Color(0xFFDE6262)],
+  colors: [Color(0xFFFF9B3D), Color(0xFFE85D04)],
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
 );
 const Gradient kHandleGradient = LinearGradient(
-  colors: [Color(0xFFFFB88C), Color(0xFFF88A6B)],
+  colors: [Color(0xFFFFB347), Color(0xFFFF8C42)],
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
 );
 const Gradient kWaveformGradient = LinearGradient(
-  colors: [Color(0xFFE3729A), Color(0xFFF88A6B)],
+  colors: [Color(0xFF9B5CFF), Color(0xFFFF7A1A)],
   begin: Alignment.centerLeft,
   end: Alignment.centerRight,
 );
@@ -145,14 +145,14 @@ class _AboutState extends State<About> {
                   spacing: 6,
                   children: [
                     Text(
-                      'BloomeeTunes',
+                      'Pulp',
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
                         fontFamily: 'Gilroy',
                       ),
                     ),
-                    // Small animated flower
+                    // Small animated accent
                     GentleRotatingFlower(size: 28),
                   ],
                 ),
@@ -182,7 +182,7 @@ class _AboutState extends State<About> {
                       gradient: kHandleGradient,
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFF88A6B).withValues(alpha: 0.5),
+                          color: const Color(0xFFFF8C42).withValues(alpha: 0.5),
                           blurRadius: 10,
                         ),
                       ],
@@ -193,7 +193,7 @@ class _AboutState extends State<About> {
                   const SizedBox(width: 12),
                   Flexible(
                     child: Text(
-                      '@iamhemant.in',
+                      '@PyAnuj',
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: kPrimaryTextColor,
@@ -223,43 +223,22 @@ class _AboutState extends State<About> {
               runSpacing: 12.0, // Spacing when items wrap to the next line
               spacing: 12.0, // Horizontal spacing
               children: [
-                // Parent site for all Bloomeex apps
+                // Telegram contact
                 _InfoPill(
-                    icon: Icons.language,
-                    text: 'Bloomeex',
-                    tooltip: 'bloomeex.org',
+                    icon: Icons.send_rounded,
+                    text: 'Telegram',
+                    tooltip: 'telegram.me/PyAnuj',
                     onTap: () {
-                      launchUrl(Uri.parse('https://bloomeex.org'),
+                      launchUrl(Uri.parse('https://telegram.me/PyAnuj'),
                           mode: LaunchMode.externalApplication);
                     }),
-                // Maintainer opens GitHub account
+                    // Source repository
                 _InfoPill(
-                    icon: Icons.shield_outlined,
-                    text: 'Maintainer',
+                    icon: Icons.code,
+                    text: 'Source',
                     tooltip: l10n.aboutFollowGitHub,
                     onTap: () {
-                      launchUrl(Uri.parse('https://github.com/HemantKArya'),
-                          mode: LaunchMode.externalApplication);
-                    }),
-                // Short label 'Email' opens mail composer
-                _InfoPill(
-                    icon: FontAwesome.x_twitter_brand,
-                    text: 'Contact',
-                    tooltip: l10n.aboutSendInquiry,
-                    onTap: () {
-                      launchUrl(
-                        Uri.parse('https://x.com/iamhemantindia'),
-                        mode: LaunchMode.externalApplication,
-                      );
-                    }),
-                // Short label 'Linkedin' opens Linkedin profile
-                _InfoPill(
-                    icon: FontAwesome.linkedin_brand,
-                    text: 'Linkedin',
-                    tooltip: l10n.aboutCreativeHighlights,
-                    onTap: () {
-                      launchUrl(
-                          Uri.parse('https://linkedin.com/in/iamhemantindia'),
+                      launchUrl(Uri.parse('https://github.com/Anuj6112008/Pulp'),
                           mode: LaunchMode.externalApplication);
                     }),
               ],
@@ -291,7 +270,7 @@ class _AboutState extends State<About> {
             borderRadius: BorderRadius.circular(34.0),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFDE6262).withValues(alpha: 0.5),
+                color: const Color(0xFFE85D04).withValues(alpha: 0.5),
                 blurRadius: 25,
                 offset: const Offset(0, 8),
               ),
@@ -304,7 +283,7 @@ class _AboutState extends State<About> {
               borderRadius: BorderRadius.circular(32.0),
               onTap: () {
                 launchUrl(
-                  Uri.parse("https://hemantkarya.github.io/BloomeeTunes/"),
+                  Uri.parse("https://telegram.me/PyAnuj"),
                   mode: LaunchMode.externalApplication,
                 );
               },
@@ -365,7 +344,7 @@ class _AboutState extends State<About> {
               borderRadius: BorderRadius.circular(8),
               onTap: () {
                 launchUrl(
-                    Uri.parse("https://hemantkarya.github.io/BloomeeTunes/"),
+                    Uri.parse("https://github.com/Anuj6112008/Pulp"),
                     mode: LaunchMode.externalApplication);
               },
               child: Row(

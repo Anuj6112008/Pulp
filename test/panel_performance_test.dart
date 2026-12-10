@@ -1,10 +1,10 @@
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/screen/common_views/changelog_reader.dart';
-import 'package:Bloomee/screens/screen/home_views/setting_views/about.dart';
-import 'package:Bloomee/screens/widgets/up_next_panel.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/screen/common_views/changelog_reader.dart';
+import 'package:Pulp/screens/screen/home_views/setting_views/about.dart';
+import 'package:Pulp/screens/widgets/up_next_panel.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,8 +42,8 @@ Widget _app(Widget child) => MaterialApp(
 
 void main() {
   setUp(() => PackageInfo.setMockInitialValues(
-      appName: 'Bloomee',
-      packageName: 'test.bloomee',
+      appName: 'Pulp',
+      packageName: 'test.pulp',
       version: '3.1.0',
       buildNumber: '0',
       buildSignature: ''));
@@ -122,7 +122,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final player = _Player();
-    final cubit = BloomeePlayerCubit(player);
+    final cubit = PulpPlayerCubit(player);
     addTearDown(() async {
       await cubit.close();
       await player.closeStreams();

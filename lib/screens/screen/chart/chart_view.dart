@@ -1,26 +1,26 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:Bloomee/blocs/add_to_playlist/cubit/add_to_playlist_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/constants/route_paths.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/models/media_playlist_model.dart';
-import 'package:Bloomee/blocs/settings_cubit/cubit/settings_cubit.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/plugins/blocs/chart/chart_bloc.dart';
-import 'package:Bloomee/plugins/blocs/chart/chart_event.dart';
-import 'package:Bloomee/plugins/blocs/chart/chart_state.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_bloc.dart';
-import 'package:Bloomee/plugins/blocs/plugin/plugin_state.dart';
-import 'package:Bloomee/core/di/service_locator.dart';
-import 'package:Bloomee/screens/widgets/chart_list_tile.dart';
-import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/services/meta_resolver/chart_item_resolver.dart';
-import 'package:Bloomee/services/meta_resolver/cross_plugin_resolver.dart';
-import 'package:Bloomee/utils/load_image.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
+import 'package:Pulp/blocs/add_to_playlist/cubit/add_to_playlist_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/constants/route_paths.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/models/media_playlist_model.dart';
+import 'package:Pulp/blocs/settings_cubit/cubit/settings_cubit.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/plugins/blocs/chart/chart_bloc.dart';
+import 'package:Pulp/plugins/blocs/chart/chart_event.dart';
+import 'package:Pulp/plugins/blocs/chart/chart_state.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_bloc.dart';
+import 'package:Pulp/plugins/blocs/plugin/plugin_state.dart';
+import 'package:Pulp/core/di/service_locator.dart';
+import 'package:Pulp/screens/widgets/chart_list_tile.dart';
+import 'package:Pulp/screens/widgets/sign_board_widget.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/services/meta_resolver/chart_item_resolver.dart';
+import 'package:Pulp/services/meta_resolver/cross_plugin_resolver.dart';
+import 'package:Pulp/utils/load_image.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -229,7 +229,7 @@ class _ChartScreenBodyState extends State<_ChartScreenBody> {
       return;
     }
 
-    context.read<BloomeePlayerCubit>().bloomeePlayer.loadPlaylist(
+    context.read<PulpPlayerCubit>().pulpPlayer.loadPlaylist(
           Playlist(tracks: [track], title: widget.chartTitle),
           doPlay: true,
         );

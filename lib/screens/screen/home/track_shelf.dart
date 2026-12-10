@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/models/media_playlist_model.dart';
-import 'package:Bloomee/screens/screen/home/home_layout.dart';
-import 'package:Bloomee/screens/widgets/more_bottom_sheet.dart';
-import 'package:Bloomee/screens/widgets/song_tile.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/models/media_playlist_model.dart';
+import 'package:Pulp/screens/screen/home/home_layout.dart';
+import 'package:Pulp/screens/widgets/more_bottom_sheet.dart';
+import 'package:Pulp/screens/widgets/song_tile.dart';
 import 'package:audio_service/audio_service.dart' as audio;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,7 +56,7 @@ class _HomeTrackShelfState extends State<HomeTrackShelf> {
     final tracks = widget.tracks;
     final columns = (tracks.length / widget.rows).ceil();
     final columnWidth = widget.metrics.trackColumnWidth;
-    final player = context.read<BloomeePlayerCubit>().bloomeePlayer;
+    final player = context.read<PulpPlayerCubit>().pulpPlayer;
 
     return Column(
       children: [
@@ -130,7 +130,7 @@ class _HomeTrackShelfState extends State<HomeTrackShelf> {
   }
 
   void _play(BuildContext context, int index) {
-    context.read<BloomeePlayerCubit>().bloomeePlayer.loadPlaylist(
+    context.read<PulpPlayerCubit>().pulpPlayer.loadPlaylist(
           Playlist(tracks: widget.tracks, title: widget.queueTitle),
           idx: index,
           doPlay: true,

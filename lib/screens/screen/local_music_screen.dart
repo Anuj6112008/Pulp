@@ -1,17 +1,17 @@
 import 'dart:developer';
 
-import 'package:Bloomee/blocs/local_music/cubit/local_music_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/models/exported.dart';
-import 'package:Bloomee/core/models/media_playlist_model.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/widgets/bloomee_ui_kit/bloomee_dialog.dart';
-import 'package:Bloomee/screens/widgets/more_bottom_sheet.dart';
-import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/screens/widgets/song_tile.dart';
-import 'package:Bloomee/services/local_music_service.dart';
+import 'package:Pulp/blocs/local_music/cubit/local_music_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/models/exported.dart';
+import 'package:Pulp/core/models/media_playlist_model.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/widgets/pulp_ui_kit/pulp_dialog.dart';
+import 'package:Pulp/screens/widgets/more_bottom_sheet.dart';
+import 'package:Pulp/screens/widgets/sign_board_widget.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/screens/widgets/song_tile.dart';
+import 'package:Pulp/services/local_music_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
@@ -287,8 +287,8 @@ class _LocalMusicScreenState extends State<LocalMusicScreen> {
                   icon: MingCute.shuffle_line,
                   label: AppLocalizations.of(context)!.localMusicShuffle,
                   onTap: () => context
-                      .read<BloomeePlayerCubit>()
-                      .bloomeePlayer
+                      .read<PulpPlayerCubit>()
+                      .pulpPlayer
                       .loadPlaylist(
                         Playlist(
                             tracks: displayedTracks,
@@ -303,8 +303,8 @@ class _LocalMusicScreenState extends State<LocalMusicScreen> {
                   icon: MingCute.play_fill,
                   label: AppLocalizations.of(context)!.localMusicPlayAll,
                   onTap: () => context
-                      .read<BloomeePlayerCubit>()
-                      .bloomeePlayer
+                      .read<PulpPlayerCubit>()
+                      .pulpPlayer
                       .loadPlaylist(
                         Playlist(
                             tracks: displayedTracks,
@@ -389,7 +389,7 @@ class _LocalMusicScreenState extends State<LocalMusicScreen> {
                 song: track,
                 showOptions: true,
                 onTap: () {
-                  context.read<BloomeePlayerCubit>().bloomeePlayer.loadPlaylist(
+                  context.read<PulpPlayerCubit>().pulpPlayer.loadPlaylist(
                         Playlist(
                             tracks: displayedTracks,
                             title:
@@ -648,7 +648,7 @@ class _DeleteConfirmDialogState extends State<_DeleteConfirmDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return BloomeeDialogSurface(
+    return PulpDialogSurface(
       title: AppLocalizations.of(context)!.dialogDeleteTrack,
       subtitle: AppLocalizations.of(context)!
           .dialogDeleteTrackMessage(widget.trackTitle),
@@ -760,8 +760,8 @@ class _DeleteConfirmDialogState extends State<_DeleteConfirmDialog> {
                     context, _DeleteResult(neverAskAgain: _dontAskAgain)),
                 style: TextButton.styleFrom(
                   backgroundColor:
-                      const Color(0xFFFF4D6A).withValues(alpha: 0.14),
-                  foregroundColor: const Color(0xFFFF4D6A),
+                      const Color(0xFFFF7A1A).withValues(alpha: 0.14),
+                  foregroundColor: const Color(0xFFFF7A1A),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   shape: RoundedRectangleBorder(

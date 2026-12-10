@@ -1,1 +1,1 @@
-Experience music without limits.
+Pulp — ad-free, open-source music player. Local + online streams, lyrics, equalizer and plugins.

@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
 
-import 'package:Bloomee/blocs/library/cubit/library_items_cubit.dart';
-import 'package:Bloomee/blocs/media_player/bloomee_player_cubit.dart';
-import 'package:Bloomee/core/models/media_playlist_model.dart';
-import 'package:Bloomee/blocs/current_playlist/cubit/current_playlist_cubit.dart';
-import 'package:Bloomee/screens/screen/library_views/playlist_edit_view.dart';
-import 'package:Bloomee/screens/widgets/snackbar.dart';
-import 'package:Bloomee/core/theme/app_theme.dart';
-import 'package:Bloomee/l10n/app_localizations.dart';
-import 'package:Bloomee/screens/widgets/backup_import_flow.dart';
-import 'package:Bloomee/blocs/backup/backup_cubit.dart';
+import 'package:Pulp/blocs/library/cubit/library_items_cubit.dart';
+import 'package:Pulp/blocs/media_player/pulp_player_cubit.dart';
+import 'package:Pulp/core/models/media_playlist_model.dart';
+import 'package:Pulp/blocs/current_playlist/cubit/current_playlist_cubit.dart';
+import 'package:Pulp/screens/screen/library_views/playlist_edit_view.dart';
+import 'package:Pulp/screens/widgets/snackbar.dart';
+import 'package:Pulp/core/theme/app_theme.dart';
+import 'package:Pulp/l10n/app_localizations.dart';
+import 'package:Pulp/screens/widgets/backup_import_flow.dart';
+import 'package:Pulp/blocs/backup/backup_cubit.dart';
 
 /// Shows options for an internal/local playlist
 void showPlaylistOptsInrSheet(BuildContext context, Playlist playlist) {
@@ -140,11 +140,11 @@ class _PlaylistOptionsSheet extends StatelessWidget {
                                     final libraryCubit =
                                         ctx.read<LibraryItemsCubit>();
                                     final playerCubit =
-                                        ctx.read<BloomeePlayerCubit>();
+                                        ctx.read<PulpPlayerCubit>();
                                     final list = await libraryCubit
                                         .getPlaylistTracks(title);
                                     if (list != null && list.isNotEmpty) {
-                                      playerCubit.bloomeePlayer
+                                      playerCubit.pulpPlayer
                                           .playOrResumePlaylist(Playlist(
                                               tracks: list, title: title));
                                       SnackbarService.showMessage(
@@ -159,11 +159,11 @@ class _PlaylistOptionsSheet extends StatelessWidget {
                                     final libraryCubit =
                                         ctx.read<LibraryItemsCubit>();
                                     final playerCubit =
-                                        ctx.read<BloomeePlayerCubit>();
+                                        ctx.read<PulpPlayerCubit>();
                                     final list = await libraryCubit
                                         .getPlaylistTracks(title);
                                     if (list != null && list.isNotEmpty) {
-                                      playerCubit.bloomeePlayer
+                                      playerCubit.pulpPlayer
                                           .addPlaylistToQueue(Playlist(
                                               tracks: list, title: title));
                                       SnackbarService.showMessage(l10n

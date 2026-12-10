@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:Bloomee/services/feed/feed_item.dart';
+import 'package:Pulp/services/feed/feed_item.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
@@ -17,11 +17,11 @@ import 'package:path_provider/path_provider.dart';
 /// - A response that is not a feed never replaces the cached copy.
 class FeedService {
   static const defaultUrl =
-      'https://hemantkarya.github.io/BloomeeTunes/feed.json';
+      'https://raw.githubusercontent.com/Anuj6112008/Pulp/main/site/feed.json';
 
-  /// `--dart-define=BLOOMEE_FEED=<url or file path>` previews another feed,
+  /// `--dart-define=PULP_FEED=<url or file path>` previews another feed,
   /// e.g. `ghpage/feed.json` while editing it. Drafts are shown then.
-  static const _override = String.fromEnvironment('BLOOMEE_FEED');
+  static const _override = String.fromEnvironment('PULP_FEED');
 
   static const ttl = Duration(hours: 6);
   static const timeout = Duration(seconds: 8);
