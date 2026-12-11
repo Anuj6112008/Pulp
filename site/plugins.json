@@ -210,6 +210,25 @@
                         "version":  "1",
                         "download_url":  "https://raw.githubusercontent.com/Anuj6112008/Pulp/main/plugins/ytmusicsearchsuggestion.bex",
                         "released_at":  "2026-08-20T11:09:46Z"
+                    },
+                    {
+                        "asset_name":  "audius.bex",
+                        "created_at":  "2026-12-11T10:35:00Z",
+                        "description":  "Audius content provider - free, open music streaming with full-length tracks.",
+                        "id":  "content-resolver.pulp.audius",
+                        "last_updated":  "2026-12-11T10:35:00Z",
+                        "manifest_version":  "1.0",
+                        "name":  "audius",
+                        "publisher":  {
+                                          "contact":  null,
+                                          "name":  "Pulp",
+                                          "url":  "https://github.com/Anuj6112008/Pulp"
+                                      },
+                        "thumbnail_url":  "https://t3.gstatic.com/faviconV2?client=SOCIAL\u0026type=FAVICON\u0026fallback_opts=TYPE,SIZE,URL\u0026url=http://audius.co\u0026size=128",
+                        "type":  "content-resolver",
+                        "version":  "1",
+                        "download_url":  "https://raw.githubusercontent.com/Anuj6112008/Pulp/main/plugins/audius.bex",
+                        "released_at":  "2026-12-11T10:35:00Z"
                     }
                 ],
     "schema_version":  "1.0",

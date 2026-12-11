@@ -1,0 +1,16 @@
+{
+  "id": "content-resolver.pulp.audius",
+  "name": "audius",
+  "version": "1",
+  "type": "content-resolver",
+  "publisher": {
+    "name": "Pulp",
+    "url": "https://github.com/Anuj6112008/Pulp"
+  },
+  "description": "Audius content provider - free, open music streaming with full-length tracks.",
+  "resolver": true,
+  "manifest_version": "1.0",
+  "created_at": "2026-12-11T10:35:00Z",
+  "last_updated": "2026-12-11T10:35:00Z",
+  "thumbnail_url": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://audius.co&size=128"
+}
