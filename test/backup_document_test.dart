@@ -33,12 +33,12 @@ void main() {
 
   test('accepts UTF-8 BOM and Unicode playlist names', () {
     final input = sample();
-    (input['playlists'] as List).first['name'] = 'रात 🌙';
+    (input['playlists'] as List).first['name'] = 'à¤°à¤¾à¤¤ ðŸŒ™';
     expect(
         BackupDocument.decode('\uFEFF${jsonEncode(input)}')
             .rows('playlists')
             .first['name'],
-        'रात 🌙');
+        'à¤°à¤¾à¤¤ ðŸŒ™');
   });
 
   for (final mutation in <String, void Function(Map<String, dynamic>)>{
@@ -84,8 +84,8 @@ void main() {
       ],
     });
     expect(d.rows('playlists').single['entries'], [
-      'content-resolver.bloomfactory.jisaavn::second',
-      'content-resolver.bloomfactory.jisaavn::first',
+      'content-resolver.pulp.jisaavn::second',
+      'content-resolver.pulp.jisaavn::first',
     ]);
     expect(d.rows('tracks').first['durationMs'], 4000);
   });

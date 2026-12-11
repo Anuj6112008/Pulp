@@ -1,10 +1,10 @@
 {
-    "repositories": [
-        {
-            "id": 1,
-            "name": "bloom-factory",
-            "url": "https://github.com/kojima-ui/bloom-factory/releases/latest/download/bex-factory.json",
-            "install": true
-        }
-    ]
+    "repositories":  [
+                         {
+                             "id":  1,
+                             "name":  "pulp-community-plugins",
+                             "url":  "https://raw.githubusercontent.com/Anuj6112008/Pulp/main/site/plugins.json",
+                             "install":  true
+                         }
+                     ]
 }

@@ -1,8 +1,8 @@
 library legacy_media_id_mapper;
 
-const pluginJisSaavnId = 'content-resolver.bloomfactory.jisaavn';
-const pluginYtMusicId = 'content-resolver.bloomfactory.ytmusic';
-const pluginYtVideoId = 'content-resolver.bloomfactory.ytvideo';
+const pluginJisSaavnId = 'content-resolver.pulp.jisaavn';
+const pluginYtMusicId = 'content-resolver.pulp.ytmusic';
+const pluginYtVideoId = 'content-resolver.pulp.ytvideo';
 
 bool isPluginScopedMediaId(String value) =>
     value.trim().startsWith('content-resolver.');
