@@ -2,7 +2,6 @@ library legacy_media_id_mapper;
 
 const pluginJisSaavnId = 'content-resolver.pulp.jisaavn';
 const pluginYtMusicId = 'content-resolver.pulp.ytmusic';
-const pluginYtVideoId = 'content-resolver.pulp.ytvideo';
 
 bool isPluginScopedMediaId(String value) =>
     value.trim().startsWith('content-resolver.');
@@ -38,9 +37,7 @@ String? buildPluginScopedMediaId({
   if (normalizedSource.contains('youtube') ||
       normalizedSource == 'ytm' ||
       normalizedSource == 'ytv') {
-    return permaUrl.contains('music.youtube.com')
-        ? '$pluginYtMusicId::$cleanedId'
-        : '$pluginYtVideoId::$cleanedId';
+    return '$pluginYtMusicId::$cleanedId';
   }
 
   return null;

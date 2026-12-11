@@ -210,25 +210,6 @@
                         "version":  "1",
                         "download_url":  "https://raw.githubusercontent.com/Anuj6112008/Pulp/main/plugins/ytmusicsearchsuggestion.bex",
                         "released_at":  "2026-08-20T11:09:46Z"
-                    },
-                    {
-                        "asset_name":  "ytvideo.bex",
-                        "created_at":  "2026-03-13T06:46:13.5018763Z",
-                        "description":  "Resolve YouTube video content.",
-                        "id":  "content-resolver.pulp.ytvideo",
-                        "last_updated":  "2026-08-20T11:09:46Z",
-                        "manifest_version":  "1.0",
-                        "name":  "ytvideo",
-                        "publisher":  {
-                                          "contact":  null,
-                                          "name":  "Pulp",
-                                          "url":  null
-                                      },
-                        "thumbnail_url":  "https://www.gstatic.com/youtube/img/branding/favicon/favicon_144x144.png",
-                        "type":  "content-resolver",
-                        "version":  "4",
-                        "download_url":  "https://raw.githubusercontent.com/Anuj6112008/Pulp/main/plugins/ytvideo.bex",
-                        "released_at":  "2026-08-20T11:09:46Z"
                     }
                 ],
     "schema_version":  "1.0",
