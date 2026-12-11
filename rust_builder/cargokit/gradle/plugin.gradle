@@ -60,26 +60,35 @@ abstract class CargoKitBuildTask extends DefaultTask {
         def rootProjectDir = project.rootProject.projectDir
 
         if (!Os.isFamily(Os.FAMILY_WINDOWS)) {
-            project.exec {
-                commandLine 'chmod', '+x', path
+            // Pulp: Gradle 9 removed Project.exec(); use ProcessBuilder instead.
+            def chmodProc = new ProcessBuilder("chmod", "+x", path.toString())
+                .inheritIO().start()
+            if (chmodProc.waitFor() != 0) {
+                throw new GradleException("chmod +x failed for ${path}")
             }
         }
 
-        project.exec {
-            executable path
-            args "build-gradle"
-            environment "CARGOKIT_ROOT_PROJECT_DIR", rootProjectDir
-            environment "CARGOKIT_TOOL_TEMP_DIR", "${buildDir}/build_tool"
-            environment "CARGOKIT_MANIFEST_DIR", manifestDir
-            environment "CARGOKIT_CONFIGURATION", buildMode
-            environment "CARGOKIT_TARGET_TEMP_DIR", buildDir
-            environment "CARGOKIT_OUTPUT_DIR", outputDir
-            environment "CARGOKIT_NDK_VERSION", ndkVersion
-            environment "CARGOKIT_SDK_DIR", sdkDirectory
-            environment "CARGOKIT_COMPILE_SDK_VERSION", compileSdkVersion
-            environment "CARGOKIT_MIN_SDK_VERSION", minSdkVersion
-            environment "CARGOKIT_TARGET_PLATFORMS", targetPlatforms.join(",")
-            environment "CARGOKIT_JAVA_HOME", System.properties['java.home']
+        // Pulp: Gradle 9 removed Project.exec(); run the build tool directly.
+        def processBuilder = new ProcessBuilder(path.toString(), "build-gradle")
+        // Match Gradle's old Project.exec() default: working dir = this project's dir.
+        processBuilder.directory(project.projectDir)
+        def processEnv = processBuilder.environment()
+        processEnv.put("CARGOKIT_ROOT_PROJECT_DIR", rootProjectDir.toString())
+        processEnv.put("CARGOKIT_TOOL_TEMP_DIR", "${buildDir}/build_tool".toString())
+        processEnv.put("CARGOKIT_MANIFEST_DIR", manifestDir.toString())
+        processEnv.put("CARGOKIT_CONFIGURATION", buildMode)
+        processEnv.put("CARGOKIT_TARGET_TEMP_DIR", buildDir)
+        processEnv.put("CARGOKIT_OUTPUT_DIR", outputDir)
+        processEnv.put("CARGOKIT_NDK_VERSION", ndkVersion)
+        processEnv.put("CARGOKIT_SDK_DIR", sdkDirectory)
+        processEnv.put("CARGOKIT_COMPILE_SDK_VERSION", compileSdkVersion.toString())
+        processEnv.put("CARGOKIT_MIN_SDK_VERSION", minSdkVersion.toString())
+        processEnv.put("CARGOKIT_TARGET_PLATFORMS", targetPlatforms.join(","))
+        processEnv.put("CARGOKIT_JAVA_HOME", String.valueOf(System.properties['java.home']))
+        def process = processBuilder.inheritIO().start()
+        def exitCode = process.waitFor()
+        if (exitCode != 0) {
+            throw new GradleException("cargokit build tool failed with exit code ${exitCode}")
         }
     }
 }
@@ -159,8 +168,8 @@ class CargoKitPlugin implements Plugin<Project> {
                     outputDir = cargoOutputDir
                     ndkVersion = plugin.project.android.ndkVersion
                     sdkDirectory = plugin.project.android.sdkDirectory
-                    minSdkVersion = plugin.project.android.defaultConfig.minSdkVersion.apiLevel as int
-                    compileSdkVersion = plugin.project.android.compileSdkVersion.substring(8) as int
+                    minSdkVersion = plugin.project.android.defaultConfig.minSdk as int
+                    compileSdkVersion = plugin.project.android.compileSdk as int
                     targetPlatforms = platforms
                     pluginFile = CargoKitPlugin.file
                 }
